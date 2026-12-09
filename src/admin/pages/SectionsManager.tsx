@@ -1,32 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
-  DndContext,
-  closestCenter,
-  KeyboardSensor,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  arrayMove,
-  SortableContext,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-  useSortable,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import {
   Layers,
-  GripVertical,
   Eye,
   EyeOff,
   Save,
   RotateCcw,
   Undo2,
   Sparkles,
-  ArrowUp,
-  ArrowDown,
   Lock,
   FileText,
   Repeat,
@@ -105,31 +85,19 @@ const SECTION_METADATA: Record<
   },
 };
 
-interface SortableSectionItemProps {
+interface SectionItemRowProps {
   id: SectionId;
   section: SectionSetting;
   index: number;
-  total: number;
   onToggleVisibility: (id: SectionId) => void;
-  onMove: (index: number, direction: 'up' | 'down') => void;
 }
 
-const SortableSectionItem: React.FC<SortableSectionItemProps> = ({
+const SectionItemRow: React.FC<SectionItemRowProps> = ({
   id,
   section,
   index,
-  total,
   onToggleVisibility,
-  onMove,
 }) => {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    zIndex: isDragging ? 50 : undefined,
-  };
-
   const meta = SECTION_METADATA[id] || {
     name: id,
     description: `Section ${id}`,
@@ -141,28 +109,14 @@ const SortableSectionItem: React.FC<SortableSectionItemProps> = ({
 
   return (
     <div
-      ref={setNodeRef}
-      style={style}
       className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border transition-all ${
-        isDragging
-          ? 'border-[var(--color-action-primary)] bg-[var(--color-background-elevated)] shadow-lg opacity-90'
-          : isVisible
+        isVisible
           ? 'border-[var(--color-border-default)] bg-[var(--color-background-secondary)] hover:border-[var(--color-border-strong)]'
           : 'border-[var(--color-border-subtle)] bg-[var(--color-background-primary)] opacity-60'
       }`}
     >
-      {/* Left: Drag Handle, Order, and Info */}
+      {/* Left: Order and Info */}
       <div className="flex items-center gap-3.5 min-w-0">
-        <button
-          type="button"
-          {...attributes}
-          {...listeners}
-          className="p-1.5 rounded-lg text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-background-elevated)] cursor-grab active:cursor-grabbing transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)]"
-          title="Drag to reorder section"
-        >
-          <GripVertical className="w-4 h-4" />
-        </button>
-
         <div className="w-8 h-8 rounded-lg bg-[var(--color-background-primary)] border border-[var(--color-border-default)] flex items-center justify-center font-mono text-xs font-bold text-[var(--color-text-primary)] shrink-0 shadow-xs">
           #{String(index + 1).padStart(2, '0')}
         </div>
@@ -182,30 +136,8 @@ const SortableSectionItem: React.FC<SortableSectionItemProps> = ({
         </div>
       </div>
 
-      {/* Right: Quick Move, Status Badge & Toggle Switch */}
+      {/* Right: Status Badge & Visibility Toggle */}
       <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-        {/* Quick move up/down */}
-        <div className="flex items-center gap-1">
-          <Button
-            variant="icon"
-            size="sm"
-            onClick={() => onMove(index, 'up')}
-            disabled={index === 0}
-            aria-label="Move Up"
-          >
-            <ArrowUp className="w-3.5 h-3.5" />
-          </Button>
-          <Button
-            variant="icon"
-            size="sm"
-            onClick={() => onMove(index, 'down')}
-            disabled={index === total - 1}
-            aria-label="Move Down"
-          >
-            <ArrowDown className="w-3.5 h-3.5" />
-          </Button>
-        </div>
-
         {/* Status Badge */}
         <Badge variant={isVisible ? 'success' : 'neutral'} size="sm" dot>
           {isVisible ? 'ACTIVE' : 'HIDDEN'}
@@ -244,11 +176,6 @@ export const SectionsManager: React.FC = () => {
 
   useUnsavedChanges(isDirty);
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
-  );
-
   useEffect(() => {
     if (data.settings?.sections) {
       const merged: SectionSettings = { ...(data.settings.sections as SectionSettings) };
@@ -269,50 +196,6 @@ export const SectionsManager: React.FC = () => {
       setOrderedMainIds(mainIds);
     }
   }, [data.settings?.sections]);
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-    if (over && active.id !== over.id) {
-      const oldIndex = orderedMainIds.indexOf(active.id as SectionId);
-      const newIndex = orderedMainIds.indexOf(over.id as SectionId);
-      const newOrder = arrayMove(orderedMainIds, oldIndex, newIndex);
-      setOrderedMainIds(newOrder);
-
-      const updatedSections: SectionSettings = { ...sectionsState };
-      newOrder.forEach((id, index) => {
-        if (updatedSections[id]) {
-          updatedSections[id] = { ...updatedSections[id], order: index + 1 };
-        }
-      });
-      if (updatedSections.footer) {
-        updatedSections.footer = { ...updatedSections.footer, order: 10 };
-      }
-
-      setSectionsState(updatedSections);
-      setIsDirty(true);
-    }
-  };
-
-  const handleMove = (index: number, direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= orderedMainIds.length) return;
-
-    const newOrder = arrayMove(orderedMainIds, index, targetIndex);
-    setOrderedMainIds(newOrder);
-
-    const updatedSections: SectionSettings = { ...sectionsState };
-    newOrder.forEach((id, idx) => {
-      if (updatedSections[id]) {
-        updatedSections[id] = { ...updatedSections[id], order: idx + 1 };
-      }
-    });
-    if (updatedSections.footer) {
-      updatedSections.footer = { ...updatedSections.footer, order: 10 };
-    }
-
-    setSectionsState(updatedSections);
-    setIsDirty(true);
-  };
 
   const handleToggleVisibility = (id: SectionId) => {
     const current = sectionsState[id]?.visible !== false;
@@ -420,7 +303,7 @@ export const SectionsManager: React.FC = () => {
             <span>Homepage Section Management</span>
           </h1>
           <p className="text-xs text-[var(--color-text-secondary)] mt-1">
-            Reorder page flow, toggle section visibility, and configure public presentation hierarchy.
+            Toggle section visibility and configure public presentation.
           </p>
         </div>
 
@@ -461,7 +344,7 @@ export const SectionsManager: React.FC = () => {
         </div>
       </Card>
 
-      {/* Reorderable Section List Container */}
+      {/* Section Visibility List Container */}
       <Card className="space-y-6">
         <div className="border-b border-[var(--color-border-default)] pb-4 flex items-center justify-between">
           <div>
@@ -470,7 +353,7 @@ export const SectionsManager: React.FC = () => {
               <span>Main Body Sections ({orderedMainIds.length})</span>
             </h3>
             <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
-              Drag items by their grip handle to reorder. Toggle the eye icon to enable or disable public rendering.
+              Toggle the eye icon to enable or disable public rendering for each section.
             </p>
           </div>
           <Badge variant="neutral" size="sm">
@@ -478,27 +361,20 @@ export const SectionsManager: React.FC = () => {
           </Badge>
         </div>
 
-        {/* DND Context & Sortable List */}
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={orderedMainIds} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">
-              {orderedMainIds.map((id, index) => {
-                const sec = sectionsState[id] || { id, name: id, visible: true, order: index + 1 };
-                return (
-                  <SortableSectionItem
-                    key={id}
-                    id={id}
-                    section={sec}
-                    index={index}
-                    total={orderedMainIds.length}
-                    onToggleVisibility={handleToggleVisibility}
-                    onMove={handleMove}
-                  />
-                );
-              })}
-            </div>
-          </SortableContext>
-        </DndContext>
+        <div className="space-y-3">
+          {orderedMainIds.map((id, index) => {
+            const sec = sectionsState[id] || { id, name: id, visible: true, order: index + 1 };
+            return (
+              <SectionItemRow
+                key={id}
+                id={id}
+                section={sec}
+                index={index}
+                onToggleVisibility={handleToggleVisibility}
+              />
+            );
+          })}
+        </div>
       </Card>
 
       {/* Structural Terminal Section: Footer (Pinned) */}

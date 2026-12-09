@@ -39,23 +39,23 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
       className="group relative cursor-pointer border-t border-border py-5 sm:py-6 md:py-7 transition-colors duration-300 hover:bg-surface/40 select-none focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
     >
       {/* Animated Bottom Underline Accent */}
-      <span className="absolute left-0 bottom-0 w-full h-px bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none z-10" />
+      <span className="absolute left-0 bottom-0 w-full h-px bg-brand scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none z-10" />
 
       <div className="page-container flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
         {/* Left: Number + Inline Specimen + Title */}
         <div className="flex items-center gap-4 sm:gap-6 flex-1 min-w-0">
-          <span className="font-mono text-xs sm:text-sm text-muted group-hover:text-foreground transition-colors shrink-0">
+          <span className="font-mono text-xs sm:text-sm text-muted group-hover:text-brand transition-colors shrink-0">
             {displayNum}
           </span>
 
-          {/* Desktop Miniature Specimen (shifts to full color on hover) */}
-          <div className="hidden md:block w-20 h-12 lg:w-24 lg:h-14 overflow-hidden border border-border bg-surface shrink-0">
+          {/* Desktop Miniature Specimen (full color) */}
+          <div className="hidden md:block w-20 h-12 lg:w-24 lg:h-14 overflow-hidden border border-border group-hover:border-brand/60 bg-surface shrink-0 transition-colors">
             <SafeImage
               src={displayImage}
               alt=""
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
             />
           </div>
 
@@ -82,7 +82,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
           <span className="font-mono text-xs sm:text-sm text-muted group-hover:text-foreground transition-colors">
             {project.year}
           </span>
-          <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted group-hover:border-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300">
+          <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted group-hover:border-brand group-hover:bg-brand group-hover:text-white transition-all duration-300">
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
         </div>
@@ -94,7 +94,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
             alt={`Preview of ${project.title} — ${project.category}`}
             loading="lazy"
             decoding="async"
-            className="w-full aspect-video object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+            className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       </div>

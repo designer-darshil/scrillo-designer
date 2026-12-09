@@ -109,10 +109,10 @@ export const Services: React.FC<ServicesProps> = ({
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-muted tracking-widest group-hover:text-foreground transition-colors">
+                  <span className="font-mono text-xs text-muted tracking-widest group-hover:text-brand transition-colors">
                     {svc.svcNumber}
                   </span>
-                  <div className="w-8 h-8 border border-border flex items-center justify-center text-muted group-hover:border-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300">
+                  <div className="w-8 h-8 border border-border flex items-center justify-center text-muted group-hover:border-brand group-hover:bg-brand group-hover:text-white transition-all duration-300">
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </div>

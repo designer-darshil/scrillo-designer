@@ -60,7 +60,7 @@ export const ScrollProgress: React.FC<ScrollProgressProps> = ({ enabled = true }
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-foreground/80 will-change-transform"
+        className="h-full w-full origin-left bg-brand will-change-transform"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

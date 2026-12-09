@@ -124,9 +124,9 @@ export const Skills: React.FC<SkillsProps> = ({
                 {cat.items.map((skill) => (
                   <li
                     key={`${cat.id}-${skill.name}`}
-                    className="skill-ledger-item group flex items-baseline gap-3 py-2 border-b border-border/40 hover:border-foreground transition-colors"
+                    className="skill-ledger-item group flex items-baseline gap-3 py-2 border-b border-border/40 hover:border-brand transition-colors"
                   >
-                    <span className="font-mono text-[11px] text-muted group-hover:text-foreground transition-colors shrink-0">
+                    <span className="font-mono text-[11px] text-muted group-hover:text-brand transition-colors shrink-0">
                       {skill.index}
                     </span>
                     <span className="font-sans text-base font-medium tracking-tight text-foreground/90 group-hover:text-foreground group-hover:translate-x-1 transition-all duration-200">

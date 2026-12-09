@@ -214,7 +214,7 @@ export const Hero: React.FC<HeroProps> = ({
         className="pointer-events-none absolute inset-0 z-0 opacity-60 hidden md:block"
         style={{
           backgroundImage:
-            'radial-gradient(520px circle at var(--mx, 72%) var(--my, 38%), color-mix(in srgb, var(--color-text-primary) 7%, transparent), transparent 70%), linear-gradient(to right, color-mix(in srgb, var(--color-border-default) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-border-default) 42%, transparent) 1px, transparent 1px)',
+            'radial-gradient(540px circle at var(--mx, 72%) var(--my, 38%), color-mix(in srgb, var(--color-brand-accent) 14%, transparent), transparent 70%), linear-gradient(to right, color-mix(in srgb, var(--color-border-default) 45%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-border-default) 45%, transparent) 1px, transparent 1px)',
           backgroundSize: '100% 100%, 72px 72px, 72px 72px',
           maskImage: 'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%)',
           WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%)',
@@ -237,7 +237,7 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Top Subtle Coordinates / Spatial Anchor (Desktop) */}
       <div className="page-container relative z-10 flex items-center justify-between font-mono text-meta text-muted">
         <div ref={labelRef} className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-foreground inline-block" />
+          <span className="w-1.5 h-1.5 bg-brand inline-block" />
           <span className="text-foreground/90 font-medium uppercase tracking-widest">{eyebrow}</span>
         </div>
 
@@ -274,7 +274,7 @@ export const Hero: React.FC<HeroProps> = ({
                     {isLastLine ? (
                       <>
                         {leadWords && <span>{leadWords} </span>}
-                        <span className="font-serif italic font-normal lowercase tracking-normal text-foreground/90">
+                        <span className="font-serif italic font-normal lowercase tracking-normal text-brand">
                           {accentWord}
                         </span>
                       </>
@@ -306,10 +306,10 @@ export const Hero: React.FC<HeroProps> = ({
                   data-cursor-text="OPEN →"
                   onMouseEnter={() => onHoverStateChange?.(true, 'link')}
                   onMouseLeave={() => onHoverStateChange?.(false)}
-                  className="group w-full sm:w-auto min-h-12 flex items-center justify-between sm:justify-center gap-4 px-6 sm:px-8 py-4 sm:py-5 bg-foreground text-background font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:opacity-90 transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+                  className="group w-full sm:w-auto min-h-12 flex items-center justify-between sm:justify-center gap-4 px-6 sm:px-8 py-4 sm:py-5 bg-brand text-white font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:bg-brand-hover transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
                 >
                   <span>{content.ctaText}</span>
-                  <div className="w-5 h-5 flex items-center justify-center bg-background text-foreground group-hover:rotate-45 transition-transform duration-300">
+                  <div className="w-5 h-5 flex items-center justify-center bg-white text-brand group-hover:rotate-45 transition-transform duration-300">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </div>
                 </button>
@@ -323,7 +323,7 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="page-container border-t border-border pt-4 sm:pt-6 flex items-center justify-between font-mono text-meta text-muted">
         {/* Left: Year Metadata */}
         <div ref={metaRef} className="flex items-center gap-3">
-          <span className="text-foreground font-semibold">{content.year}</span>
+          <span className="text-brand font-semibold">{content.year}</span>
           {content.yearLabel && (
             <>
               <span className="text-border">/</span>

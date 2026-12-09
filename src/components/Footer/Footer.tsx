@@ -167,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
                     className="group relative inline-block font-mono text-sm uppercase text-muted hover:text-foreground transition-colors duration-200"
                   >
                     <span>{item.label}</span>
-                    <span className="absolute left-0 bottom-0 w-full h-px bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
+                    <span className="absolute left-0 bottom-0 w-full h-px bg-brand scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
                   </a>
                 </li>
               ))}
@@ -201,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
                 type="button"
                 onClick={scrollToTop}
                 data-cursor="link"
-                className="group flex items-center gap-2.5 px-4 py-2.5 border border-border font-mono text-xs uppercase tracking-widest text-foreground hover:bg-foreground hover:text-background transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+                className="group flex items-center gap-2.5 px-4 py-2.5 border border-border font-mono text-xs uppercase tracking-widest text-foreground hover:bg-brand hover:border-brand hover:text-white transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
               >
                 <span>BACK TO TOP</span>
                 <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -217,7 +217,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             <h2
               ref={brandRef}
               onMouseEnter={handleBrandHover}
-              className="font-sans text-[clamp(1.6rem,7.2vw,8.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.88] text-left whitespace-nowrap select-none cursor-default"
+              className="font-sans text-[clamp(1.6rem,7.2vw,8.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 hover:text-brand transition-colors duration-300 leading-[0.88] text-left whitespace-nowrap select-none cursor-default"
             >
               <span className="block overflow-hidden py-1">
                 <span className="footer-brand-inner inline-block will-change-transform">

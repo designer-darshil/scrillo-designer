@@ -93,7 +93,7 @@ export const Statement: React.FC<StatementProps> = ({
           <SectionLabel number={sectionNumber} title={sectionLabel} />
           <h2 className="text-heading-section font-bold uppercase tracking-heading leading-[0.92] text-foreground">
             <span className="block">ABOUT</span>
-            <span className="block text-muted">THE DESIGNER</span>
+            <span className="block text-brand font-serif italic font-normal lowercase tracking-normal">the designer</span>
           </h2>
         </div>
       </div>
@@ -108,11 +108,11 @@ export const Statement: React.FC<StatementProps> = ({
         >
           {/* Profile Image Column */}
           <div className="lg:col-span-4 xl:col-span-4">
-            <div className="relative group overflow-hidden border border-border bg-surface aspect-[4/5] max-w-sm sm:max-w-md mx-auto lg:mx-0 shadow-lg">
+            <div className="relative group overflow-hidden border border-border hover:border-brand/60 bg-surface aspect-[4/5] max-w-sm sm:max-w-md mx-auto lg:mx-0 shadow-lg transition-colors">
               <SafeImage
                 src={profile.profileImage || '/images/darshil-profile.jpg'}
                 alt={profile.name || 'Darshil S. Bhuva'}
-                className="w-full h-full object-cover filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
             </div>

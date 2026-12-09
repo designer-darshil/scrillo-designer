@@ -326,8 +326,8 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
                     }}
                     className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200 ${
                       isActive
-                        ? 'bg-foreground text-background border-foreground font-semibold'
-                        : 'bg-transparent text-muted border-border hover:border-foreground/50 hover:text-foreground'
+                        ? 'bg-brand text-white border-brand font-semibold'
+                        : 'bg-transparent text-muted border-border hover:border-brand/60 hover:text-foreground'
                     }`}
                   >
                     {cat}

@@ -132,7 +132,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
               Math.floor((progressObj.value / 100) * STATUS_STEPS.length)
             );
 
-            if (stepIndex !== currentStatusIndex && statusLabel) {
+            if (stepIndex !== currentStatusIndex && statusLabel && statusLabel.isConnected) {
               currentStatusIndex = stepIndex;
               gsap.to(statusLabel, {
                 opacity: 0,
@@ -140,7 +140,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 duration: 0.12,
                 ease: 'power2.in',
                 onComplete: () => {
-                  if (statusLabel) {
+                  if (statusLabel && statusLabel.isConnected) {
                     statusLabel.textContent = STATUS_STEPS[stepIndex];
                     gsap.to(statusLabel, {
                       opacity: 1,

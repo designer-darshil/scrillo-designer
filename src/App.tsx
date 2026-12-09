@@ -63,7 +63,12 @@ export const App: React.FC = () => {
     <AuthProvider>
       <WebsiteDataProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <BrowserRouter
+            future={{
+              v7_startTransition: true,
+              v7_relativeSplatPath: true,
+            }}
+          >
             <Suspense fallback={<div className="min-h-screen bg-background" />}>
               <Routes>
               {/* Public Portfolio Route (Exact Unchanged Experience) */}

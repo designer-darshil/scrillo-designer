@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
 import { gsap } from '../../animations/gsapConfig';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
@@ -28,7 +27,6 @@ export const Hero: React.FC<HeroProps> = ({
   const metaRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const statusDotRef = useRef<HTMLSpanElement>(null);
 
   // GSAP Page Load Timeline & Line Reveals (Synchronized with Preloader)
   useEffect(() => {
@@ -106,25 +104,6 @@ export const Hero: React.FC<HeroProps> = ({
     return () => ctx.revert();
   }, [isPreloaderActive]);
 
-  // Anime.js ambient pulse on eyebrow status indicator
-  useEffect(() => {
-    if (isPreloaderActive || !statusDotRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (data.settings?.animations?.animationsEnabled === false) return;
-
-    const anim = animate(statusDotRef.current, {
-      scale: [1, 1.5, 1],
-      opacity: [1, 0.45, 1],
-      duration: 2200,
-      loop: true,
-      ease: 'inOutSine',
-    });
-
-    return () => {
-      anim.pause();
-    };
-  }, [isPreloaderActive, data.settings?.animations?.animationsEnabled]);
-
   // Desktop subtle mouse parallax
   useEffect(() => {
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
@@ -185,8 +164,8 @@ export const Hero: React.FC<HeroProps> = ({
   const secondaryMeta =
     content.subEyebrow ||
     (data.profile?.city
-      ? `BASED IN ${data.profile.city.toUpperCase()} // WORKING GLOBALLY`
-      : 'BASED IN SURAT // WORKING GLOBALLY');
+      ? `${data.profile.city}, India`
+      : 'Surat, India');
   const description =
     content.description ||
     data.profile?.primaryDescription ||
@@ -215,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Top Subtle Coordinates / Spatial Anchor (Desktop) */}
       <div className="page-container relative z-10 flex items-center justify-between font-mono text-meta text-muted">
         <div ref={labelRef} className="flex items-center gap-2">
-          <span ref={statusDotRef} className="w-1.5 h-1.5 bg-foreground inline-block" />
+          <span className="w-1.5 h-1.5 bg-foreground inline-block" />
           <span className="text-foreground/90 font-medium uppercase tracking-widest">{eyebrow}</span>
         </div>
 

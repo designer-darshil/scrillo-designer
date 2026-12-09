@@ -6,9 +6,13 @@ import { AboutContent } from '../../types';
 
 interface StatementProps {
   content?: AboutContent;
+  sectionNumber?: string;
 }
 
-export const Statement: React.FC<StatementProps> = ({ content: propContent }) => {
+export const Statement: React.FC<StatementProps> = ({
+  content: propContent,
+  sectionNumber: propSectionNumber,
+}) => {
   const { data } = useWebsiteData();
   const content = propContent || data.about;
 
@@ -73,17 +77,17 @@ export const Statement: React.FC<StatementProps> = ({ content: propContent }) =>
     return () => ctx.revert();
   }, []);
 
-  const sectionNumber = content.number || '02';
+  const sectionNumber = propSectionNumber || content.number || '02';
   const sectionLabel = 'ABOUT ME';
 
   return (
     <section
       ref={containerRef}
       id="about"
-      className="relative py-24 sm:py-36 bg-background text-foreground border-t border-border select-none overflow-hidden"
+      className="relative py-14 sm:py-20 bg-background text-foreground border-t border-border select-none overflow-hidden"
     >
       {/* Top Header Label */}
-      <div className="page-container mb-16 sm:mb-24">
+      <div className="page-container mb-8 sm:mb-12">
         <div ref={labelRef}>
           <SectionLabel number={sectionNumber} title={sectionLabel} />
           <h2 className="sr-only">About Me — Darshil S. Bhuva UI/UX Designer & Web Designer</h2>
@@ -107,11 +111,6 @@ export const Statement: React.FC<StatementProps> = ({ content: propContent }) =>
                 className="w-full h-full object-cover filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60 pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-foreground/90 uppercase tracking-widest bg-background/90 px-3 py-1.5 border border-border/40">
-                <span>[PORTFOLIO SPECIMEN]</span>
-                <span>2026</span>
-              </div>
             </div>
           </div>
 
@@ -128,8 +127,8 @@ export const Statement: React.FC<StatementProps> = ({ content: propContent }) =>
 
             {/* Intro Paragraph */}
             <p className="text-body-editorial text-base sm:text-xl text-foreground/90 font-light leading-relaxed max-w-3xl">
-              {profile.primaryDescription ||
-                'As a UI/UX and Web Designer, I transform your ideas into dynamic digital experiences. Consider me your all-in-one expert for diverse business solutions.'}
+              {content.supportingText ||
+                'With over 4 years of experience across UI/UX and web design, I partner with startups and product teams to craft responsive SaaS platforms, e-commerce storefronts, and mobile apps—from early research and wireframes to polished interactive prototypes.'}
             </p>
 
             {/* Objective / Design Philosophy Quote */}

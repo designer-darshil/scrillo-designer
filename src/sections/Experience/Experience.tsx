@@ -7,11 +7,13 @@ import { ExperienceItem, EducationItem } from '../../types';
 interface ExperienceProps {
   experience?: ExperienceItem[];
   education?: EducationItem[];
+  sectionNumber?: string;
 }
 
 export const Experience: React.FC<ExperienceProps> = ({
   experience: propExperience,
   education: propEducation,
+  sectionNumber = '05',
 }) => {
   const { data } = useWebsiteData();
   const rawExperience = propExperience || data.experience || [];
@@ -77,12 +79,12 @@ export const Experience: React.FC<ExperienceProps> = ({
     <section
       ref={containerRef}
       id="experience"
-      className="relative py-28 sm:py-36 bg-background text-foreground border-t border-border select-none overflow-hidden"
+      className="relative py-14 sm:py-20 bg-background text-foreground border-t border-border select-none overflow-hidden"
     >
       {/* Top Section Header */}
-      <div className="page-container mb-16 sm:mb-24">
+      <div className="page-container mb-8 sm:mb-12">
         <div ref={labelRef}>
-          <SectionLabel number="04" title="CAREER & EDUCATION" />
+          <SectionLabel number={sectionNumber} title="CAREER & EDUCATION" />
           <h2 className="sr-only">Professional Experience and Academic Background</h2>
         </div>
       </div>
@@ -168,13 +170,6 @@ export const Experience: React.FC<ExperienceProps> = ({
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Section Meta */}
-      <div className="page-container mt-16 sm:mt-24 border-t border-border pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-meta text-muted">
-        <span>[CAREER MATRIX // 2018 - 2026]</span>
-        <span>EXPERIENCE VERIFIED VIA OFFICIAL RESUME</span>
-        <span>STATUS: ACTIVE</span>
       </div>
     </section>
   );

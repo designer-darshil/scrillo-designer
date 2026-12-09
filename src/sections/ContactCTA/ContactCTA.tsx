@@ -9,9 +9,13 @@ import { ContactCTA as ContactCTAType } from '../../types';
 
 interface ContactCTAProps {
   content?: ContactCTAType;
+  sectionNumber?: string;
 }
 
-export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) => {
+export const ContactCTA: React.FC<ContactCTAProps> = ({
+  content: propContent,
+  sectionNumber: propSectionNumber,
+}) => {
   const { data } = useWebsiteData();
   const content = propContent || data.contact;
 
@@ -125,7 +129,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
     return () => ctx.revert();
   }, []);
 
-  const sectionNumber = content.number || '06';
+  const sectionNumber = propSectionNumber || '06';
   const sectionLabel = content.label || 'INITIATE COLLABORATION';
   const line1 = content.headlineLine1 || (content.heading ? content.heading.split('\n')[0] : 'HAVE SOMETHING');
   const line2 = content.headlineLine2 || (content.heading ? content.heading.split('\n')[1] || '' : 'WORTH BUILDING?');
@@ -139,7 +143,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
     <section
       ref={sectionRef}
       id="contact"
-      className="relative min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between py-24 sm:py-36 bg-background text-foreground border-t border-border overflow-hidden select-none"
+      className="relative flex flex-col justify-between py-14 sm:py-20 bg-background text-foreground border-t border-border overflow-hidden select-none"
     >
       {/* Subtle Background Grid Movement while Scrolling */}
       <div
@@ -156,7 +160,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
       </div>
 
       {/* Main Climax Content */}
-      <div className="page-container relative z-10 my-auto py-16 sm:py-24">
+      <div className="page-container relative z-10 my-auto py-8 sm:py-12">
         <div className="max-w-6xl space-y-8 sm:space-y-12">
           {/* Main Huge Headline */}
           <h2
@@ -216,7 +220,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-meta text-muted"
         >
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-status-success inline-block animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-status-success inline-block" />
             <span className="text-foreground/90">{availability}</span>
           </div>
 
@@ -226,8 +230,6 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
           >
             {email}
           </a>
-
-          <span>{coordinates}</span>
         </div>
       </div>
       {/* Direct Inquiry Modal */}

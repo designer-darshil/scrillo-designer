@@ -55,35 +55,32 @@ export const Marquee: React.FC<MarqueeProps> = ({
 
       tweenRef.current = tween;
 
-      // 2. Scroll velocity acceleration listener
+      // 2. Scroll velocity acceleration listener (lightweight quickTo + idle decay)
       if (enableVelocity) {
+        const setTimeScale = gsap.quickTo(tween, 'timeScale', {
+          duration: 0.35,
+          ease: 'power2.out',
+        });
+        let decayTimer: number | null = null;
+
         const velTracker = ScrollTrigger.create({
           onUpdate: (self) => {
             const velocity = Math.abs(self.getVelocity());
-            if (velocity > 10) {
-              // Calculate dynamic surge based on velocity
-              const surge = Math.min(velocity / 120, 5) * velocityMultiplier;
-              const targetTimeScale = 1 + surge;
+            if (velocity > 40) {
+              const surge = Math.min(velocity / 180, 3.5) * velocityMultiplier;
+              setTimeScale(1 + surge);
 
-              // Instantly accelerate and smoothly decay back to base speed
-              gsap.to(tween, {
-                timeScale: targetTimeScale,
-                duration: 0.1,
-                overwrite: 'auto',
-                onComplete: () => {
-                  gsap.to(tween, {
-                    timeScale: 1,
-                    duration: 0.8,
-                    ease: 'power2.out',
-                    overwrite: 'auto',
-                  });
-                },
-              });
+              if (decayTimer !== null) window.clearTimeout(decayTimer);
+              decayTimer = window.setTimeout(() => {
+                decayTimer = null;
+                setTimeScale(1);
+              }, 140);
             }
           },
         });
 
         return () => {
+          if (decayTimer !== null) window.clearTimeout(decayTimer);
           velTracker.kill();
         };
       }

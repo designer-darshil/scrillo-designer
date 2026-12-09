@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
 import { useReducedMotion } from '../../design-system/hooks/useReducedMotion';
 
 interface ScrollProgressProps {
@@ -7,8 +6,8 @@ interface ScrollProgressProps {
 }
 
 /**
- * Architectural hairline scroll progress indicator powered by Anime.js.
- * Renders a GPU-composited scaleX bar pinned to the top of the viewport.
+ * Architectural hairline scroll progress indicator.
+ * Caches document height on resize to avoid layout thrashing during scroll.
  */
 export const ScrollProgress: React.FC<ScrollProgressProps> = ({ enabled = true }) => {
   const barRef = useRef<HTMLDivElement>(null);
@@ -18,39 +17,37 @@ export const ScrollProgress: React.FC<ScrollProgressProps> = ({ enabled = true }
     const bar = barRef.current;
     if (!bar || !enabled) return;
 
-    let rafPending = false;
+    let maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    let rafId = 0;
+
+    const recalcBounds = () => {
+      maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    };
 
     const updateProgress = () => {
-      rafPending = false;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
-
-      if (prefersReducedMotion) {
-        bar.style.transform = `scaleX(${progress})`;
-        return;
-      }
-
-      animate(bar, {
-        scaleX: progress,
-        duration: 220,
-        ease: 'outQuad',
-      });
+      rafId = 0;
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      bar.style.transform = `scaleX(${progress})`;
     };
 
     const onScroll = () => {
-      if (!rafPending) {
-        rafPending = true;
-        requestAnimationFrame(updateProgress);
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateProgress);
       }
     };
 
+    const resizeObserver = new ResizeObserver(recalcBounds);
+    resizeObserver.observe(document.body);
+
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', recalcBounds, { passive: true });
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', recalcBounds);
     };
   }, [enabled, prefersReducedMotion]);
 

@@ -176,15 +176,18 @@ export const CustomCursor: React.FC = () => {
       updateCursorTarget(e.target as HTMLElement | null);
     };
 
-    let scrollCheckPending = false;
+    let scrollIdleTimer: number | null = null;
     const handleScroll = () => {
-      if (!isVisible || scrollCheckPending) return;
-      scrollCheckPending = true;
-      requestAnimationFrame(() => {
-        scrollCheckPending = false;
+      if (!isVisible || currentMode === 'default') return;
+      if (scrollIdleTimer !== null) {
+        window.clearTimeout(scrollIdleTimer);
+      }
+      // Run hit-test only once after scrolling settles to avoid layout thrashing during scroll
+      scrollIdleTimer = window.setTimeout(() => {
+        scrollIdleTimer = null;
         const el = document.elementFromPoint(mouseX, mouseY) as HTMLElement | null;
         updateCursorTarget(el);
-      });
+      }, 120);
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -194,6 +197,7 @@ export const CustomCursor: React.FC = () => {
     document.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
+      if (scrollIdleTimer !== null) window.clearTimeout(scrollIdleTimer);
       gsap.ticker.remove(onTick);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('scroll', handleScroll);

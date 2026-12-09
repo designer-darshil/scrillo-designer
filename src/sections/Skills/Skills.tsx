@@ -93,7 +93,7 @@ export const Skills: React.FC<SkillsProps> = ({
             </h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            [{categories.reduce((acc, c) => acc + c.items.length, 0)} CAPABILITIES // {categories.length} DISCIPLINES]
+            {categories.reduce((acc, c) => acc + c.items.length, 0)} CAPABILITIES · {categories.length} DISCIPLINES
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export const Skills: React.FC<SkillsProps> = ({
               {/* Left (4 Cols): Discipline Number, Title & Brief */}
               <div className="lg:col-span-4 space-y-2">
                 <span className="font-mono text-xs text-muted tracking-widest block">
-                  [{cat.catNumber}]
+                  {cat.catNumber}
                 </span>
                 <h3 className="font-sans text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
                   {cat.title}

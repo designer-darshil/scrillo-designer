@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { animate, stagger } from 'animejs';
+import { ArrowUpRight } from 'lucide-react';
 import { Service } from '../../types';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
@@ -14,6 +16,7 @@ export const Services: React.FC<ServicesProps> = ({
   services: propServices,
   sectionNumber = '04',
 }) => {
+  const navigate = useNavigate();
   const { data } = useWebsiteData();
   const prefersReducedMotion = useReducedMotion();
   const rawServices = propServices || data.services;
@@ -79,45 +82,62 @@ export const Services: React.FC<ServicesProps> = ({
             </h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            [{String(services.length).padStart(2, '0')} SERVICES // BESPOKE ENGAGEMENTS]
+            {String(services.length).padStart(2, '0')} SERVICES · BESPOKE ENGAGEMENTS
           </p>
         </div>
 
-        {/* Architectural Horizontal Bands */}
-        <div ref={bandsRef} className="divide-y divide-border border-y border-border">
+        {/* Interactive 2x2 Architectural Grid */}
+        <div
+          ref={bandsRef}
+          className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border"
+        >
           {services.map((svc) => (
             <div
               key={svc.id || svc.svcNumber}
-              className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
+              role="button"
+              tabIndex={0}
+              onClick={() => navigate('/contact')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate('/contact');
+                }
+              }}
+              data-cursor="cta"
+              data-cursor-text="INQUIRE"
+              className="service-ledger-item group cursor-pointer border-r border-b border-border p-7 sm:p-10 flex flex-col justify-between gap-8 bg-background hover:bg-surface/40 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-[-2px]"
             >
-              {/* Left (4 Cols): Service Index, Title & Description */}
-              <div className="lg:col-span-4 space-y-2">
-                <span className="font-mono text-xs text-muted tracking-widest block">
-                  [{svc.svcNumber}]
-                </span>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-muted tracking-widest group-hover:text-foreground transition-colors">
+                    {svc.svcNumber}
+                  </span>
+                  <div className="w-8 h-8 border border-border flex items-center justify-center text-muted group-hover:border-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300">
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
+                </div>
+
                 <h3 className="font-sans text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
                   {svc.title}
                 </h3>
+
                 {svc.description && (
-                  <p className="text-sm text-muted font-light leading-relaxed max-w-sm pt-1">
+                  <p className="text-sm sm:text-base text-muted font-light leading-relaxed max-w-md">
                     {svc.description}
                   </p>
                 )}
               </div>
 
-              {/* Right (8 Cols): Clean Typographic Deliverables Ledger */}
-              <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-6 border-t border-border/60">
                 {svc.deliverables.map((item, idx) => (
                   <li
                     key={`${svc.id}-${item}`}
-                    className="service-ledger-item group flex items-baseline gap-3 py-2 border-b border-border/40 hover:border-foreground transition-colors"
+                    className="flex items-baseline gap-2.5 text-sm text-foreground/85 group-hover:text-foreground transition-colors"
                   >
-                    <span className="font-mono text-[11px] text-muted group-hover:text-foreground transition-colors shrink-0">
+                    <span className="font-mono text-[10px] text-muted shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-sans text-base font-medium tracking-tight text-foreground/90 group-hover:text-foreground group-hover:translate-x-1 transition-all duration-200">
-                      {item}
-                    </span>
+                    <span className="font-sans font-medium tracking-tight">{item}</span>
                   </li>
                 ))}
               </ul>

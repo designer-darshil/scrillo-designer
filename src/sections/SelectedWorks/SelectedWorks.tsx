@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Project } from '../../types';
 import { ProjectRow } from '../../components/ProjectRow/ProjectRow';
@@ -31,9 +31,23 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
   const floatingPreviewRef = useRef<HTMLDivElement>(null);
   const previewImageRef = useRef<HTMLImageElement>(null);
 
+  const [activeCategory, setActiveCategory] = useState<string>('ALL');
   const [, setActiveProject] = useState<Project | null>(null);
   const isHoveringRef = useRef(false);
   const lastPointerRef = useRef({ x: -500, y: -500 });
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
+    return ['ALL', ...unique];
+  }, [projects]);
+
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === 'ALL'
+        ? projects
+        : projects.filter((p) => p.category === activeCategory),
+    [projects, activeCategory]
+  );
 
   // ScrollTrigger reveals for section heading and project rows
   useEffect(() => {
@@ -266,7 +280,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
                 e.currentTarget.src = '/images/fallback-specimen.svg';
               }
             }}
-            className="w-full h-full object-cover filter grayscale contrast-125"
+            className="w-full h-full object-cover"
           />
         </div>
       </div>
@@ -278,31 +292,60 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
           <SectionLabel number={sectionNumber} title="SELECTED PROJECTS" />
         </div>
 
-        {/* Section Heading: SELECTED WORKS */}
-        <h2
-          ref={headingRef}
-          className="text-heading-section font-bold uppercase tracking-heading leading-[0.92] text-foreground"
-        >
-          <span className="block overflow-hidden py-1">
-            <span className="heading-line inline-block will-change-transform">
-              SELECTED
+        {/* Section Heading + Interactive Category Filter */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <h2
+            ref={headingRef}
+            className="text-heading-section font-bold uppercase tracking-heading leading-[0.92] text-foreground"
+          >
+            <span className="block overflow-hidden py-1">
+              <span className="heading-line inline-block will-change-transform">
+                SELECTED
+              </span>
             </span>
-          </span>
-          <span className="block overflow-hidden py-1">
-            <span className="heading-line inline-block will-change-transform text-muted">
-              WORKS
+            <span className="block overflow-hidden py-1">
+              <span className="heading-line inline-block will-change-transform text-muted">
+                WORKS
+              </span>
             </span>
-          </span>
-        </h2>
+          </h2>
+
+          {categories.length > 2 && (
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by discipline">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      handleHoverEnd();
+                      setActiveCategory(cat);
+                    }}
+                    className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200 ${
+                      isActive
+                        ? 'bg-foreground text-background border-foreground font-semibold'
+                        : 'bg-transparent text-muted border-border hover:border-foreground/50 hover:text-foreground'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Project Rows Listing Container (NO CARD UI) */}
+      {/* Project Rows Listing Container */}
       <div
         ref={rowsContainerRef}
         onMouseLeave={handleHoverEnd}
         className="w-full border-b border-border"
       >
-        {projects.map((project, index) => (
+        {filteredProjects.map((project, index) => (
           <ProjectRow
             key={project.id}
             project={project}
@@ -319,7 +362,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
 
       {/* Section Bottom Meta */}
       <div className="page-container pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-meta text-muted">
-        <span>{String(projects.length).padStart(2, '0')} SELECTED CASE STUDIES</span>
+        <span>{String(filteredProjects.length).padStart(2, '0')} SELECTED CASE STUDIES</span>
         <span>UI/UX &amp; WEB DESIGN ARCHIVE</span>
       </div>
     </section>

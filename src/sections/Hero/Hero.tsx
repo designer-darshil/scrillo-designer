@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from '../../animations/gsapConfig';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
@@ -27,6 +27,30 @@ export const Hero: React.FC<HeroProps> = ({
   const metaRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+
+  const [istTime, setIstTime] = useState<string>(() =>
+    new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIstTime(
+        new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      );
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // GSAP Page Load Timeline & Line Reveals (Synchronized with Preloader)
   useEffect(() => {
@@ -115,6 +139,12 @@ export const Hero: React.FC<HeroProps> = ({
       const xNorm = (e.clientX / innerWidth - 0.5) * 2; // -1 to 1
       const yNorm = (e.clientY / innerHeight - 0.5) * 2;
 
+      if (spotlightRef.current && containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        spotlightRef.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        spotlightRef.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }
+
       if (headlineRef.current) {
         gsap.to(headlineRef.current, {
           x: xNorm * 12,
@@ -177,6 +207,19 @@ export const Hero: React.FC<HeroProps> = ({
       id="home"
       className="relative min-h-[100svh] flex flex-col justify-between pt-28 sm:pt-36 pb-10 sm:pb-14 select-none overflow-hidden bg-background text-foreground"
     >
+      {/* Interactive Architectural Spotlight Grid (Desktop) */}
+      <div
+        ref={spotlightRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-60 hidden md:block"
+        style={{
+          backgroundImage:
+            'radial-gradient(520px circle at var(--mx, 72%) var(--my, 38%), color-mix(in srgb, var(--color-text-primary) 7%, transparent), transparent 70%), linear-gradient(to right, color-mix(in srgb, var(--color-border-default) 42%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-border-default) 42%, transparent) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 72px 72px, 72px 72px',
+          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%)',
+        }}
+      />
       {/* Subtle Specimen Visual Asset if configured */}
       {content.heroImage && (
         <div
@@ -201,6 +244,8 @@ export const Hero: React.FC<HeroProps> = ({
         {secondaryMeta && (
           <div ref={parallaxRef} className="hidden sm:flex items-center gap-3 text-muted uppercase tracking-widest text-xs font-mono">
             <span>{secondaryMeta}</span>
+            <span className="text-border" aria-hidden="true">·</span>
+            <span className="text-foreground/80 tabular-nums">{istTime} IST</span>
           </div>
         )}
       </div>
@@ -208,22 +253,38 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Main Asymmetrical Content */}
       <div className="page-container my-auto pt-16 sm:pt-24 pb-8 sm:pb-12">
         <div className="max-w-6xl">
-          {/* Large Headline */}
+          {/* Large Headline with Editorial Serif Accent */}
           <h1
             ref={headlineRef}
             className="text-display font-bold uppercase tracking-display leading-[0.90] text-foreground will-change-transform"
           >
-            {lines.map((line, idx) => (
-              <span key={idx} className="block overflow-hidden py-1">
-                <span
-                  className={`headline-line-inner inline-block will-change-transform ${
-                    idx === 1 ? 'text-foreground/95' : idx === 2 ? 'text-muted' : ''
-                  }`}
-                >
-                  {line}
+            {lines.map((line, idx) => {
+              const isLastLine = idx === lines.length - 1;
+              const words = line.trim().split(' ');
+              const leadWords = isLastLine && words.length > 1 ? words.slice(0, -1).join(' ') : '';
+              const accentWord = isLastLine ? words[words.length - 1] : '';
+
+              return (
+                <span key={idx} className="block overflow-hidden py-1">
+                  <span
+                    className={`headline-line-inner inline-block will-change-transform ${
+                      idx === 1 && !isLastLine ? 'text-foreground/95' : ''
+                    }`}
+                  >
+                    {isLastLine ? (
+                      <>
+                        {leadWords && <span>{leadWords} </span>}
+                        <span className="font-serif italic font-normal lowercase tracking-normal text-foreground/90">
+                          {accentWord}
+                        </span>
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </span>
                 </span>
-              </span>
-            ))}
+              );
+            })}
           </h1>
 
           {/* Lower Asymmetrical Row: Supporting Text + Primary CTA */}

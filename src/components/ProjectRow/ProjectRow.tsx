@@ -42,14 +42,25 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
       <span className="absolute left-0 bottom-0 w-full h-px bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none z-10" />
 
       <div className="page-container flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
-        {/* Left: Number + Title */}
-        <div className="flex items-baseline gap-4 sm:gap-8 flex-1 min-w-0">
-          <span className="font-mono text-xs sm:text-sm text-muted/70 group-hover:text-foreground transition-colors shrink-0">
-            [{displayNum}]
+        {/* Left: Number + Inline Specimen + Title */}
+        <div className="flex items-center gap-4 sm:gap-6 flex-1 min-w-0">
+          <span className="font-mono text-xs sm:text-sm text-muted group-hover:text-foreground transition-colors shrink-0">
+            {displayNum}
           </span>
 
+          {/* Desktop Miniature Specimen (shifts to full color on hover) */}
+          <div className="hidden md:block w-20 h-12 lg:w-24 lg:h-14 overflow-hidden border border-border bg-surface shrink-0">
+            <SafeImage
+              src={displayImage}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
+            />
+          </div>
+
           <div className="space-y-1 min-w-0">
-            <h3 className="text-2xl sm:text-3xl lg:text-5xl font-sans font-bold uppercase tracking-tighter text-foreground group-hover:translate-x-2 sm:group-hover:translate-x-4 transition-transform duration-300 ease-out">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-sans font-bold uppercase tracking-tighter text-foreground group-hover:translate-x-2 transition-transform duration-300 ease-out">
               {project.title}
             </h3>
             {/* Mobile metadata descriptor */}

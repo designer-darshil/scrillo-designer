@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { gsap } from '../../animations/gsapConfig';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 import { defaultWebsiteData } from '../../data/defaultWebsiteData';
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
         className="fixed top-0 left-0 w-full z-50 pointer-events-none select-none transition-transform duration-300 will-change-transform"
       >
         {/* Dynamic Theme-Aware Backdrop Container */}
-        <div className="w-full bg-background/85 backdrop-blur-md border-b border-border/50 text-foreground transition-colors duration-300">
+        <div className="w-full bg-background border-b border-border/50 text-foreground transition-colors duration-300">
           <div className="page-container flex items-center justify-between py-4 sm:py-5">
             {/* LEFT: Portfolio name / brand */}
             <div className="pointer-events-auto">
@@ -274,6 +274,17 @@ export const Header: React.FC<HeaderProps> = ({
                 </a>
               )}
 
+              {/* Resume Download Button */}
+              <a
+                href="/Darshil_Bhuva_Resume.pdf"
+                download="Darshil_Bhuva_Resume.pdf"
+                data-cursor="link"
+                className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-foreground/85 hover:text-foreground border border-border/80 hover:border-foreground transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+              >
+                <Download className="w-3 h-3" />
+                <span>RESUME</span>
+              </a>
+
               {/* Theme Toggle (Desktop Minimalist Editorial Control) */}
               {showThemeToggle && (
                 <button
@@ -295,7 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-end gap-2 py-2 px-1 text-xs font-mono uppercase tracking-widest text-foreground/90 hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+                className="min-h-11 min-w-11 flex items-center justify-end gap-2 py-2 px-1 text-xs font-mono uppercase tracking-widest text-foreground/90 hover:text-foreground focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
                 aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -379,7 +390,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       type="button"
                       onClick={toggleTheme}
-                      className="min-h-[44px] flex items-center gap-2 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-foreground border border-border focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+                      className="min-h-11 flex items-center gap-2 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-foreground border border-border focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
                       aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                     >
                       <span className={theme === 'dark' ? 'font-bold underline underline-offset-4' : 'text-muted'}>DARK</span>

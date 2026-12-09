@@ -11,6 +11,36 @@ import { activityService } from './activityService';
 const PUBLISHED_STORAGE_KEY = 'portfolio-published-snapshot';
 const LAST_PUBLISHED_KEY = 'portfolio-last-published-date';
 
+/**
+ * Recursive deep equality check that ignores object key ordering
+ * (essential because Postgres JSONB reorders object keys on storage).
+ */
+function deepEqual(a: any, b: any): boolean {
+  if (a === b) return true;
+  if (a == null || b == null) return a === b;
+  if (typeof a !== typeof b) return false;
+  if (typeof a !== 'object') return false;
+
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return false;
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (!deepEqual(a[i], b[i])) return false;
+    }
+    return true;
+  }
+
+  const keysA = Object.keys(a).filter((k) => a[k] !== undefined);
+  const keysB = Object.keys(b).filter((k) => b[k] !== undefined);
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+    if (!deepEqual(a[key], b[key])) return false;
+  }
+  return true;
+}
+
 // Memory store initialized from default fallback
 let memoryPublishedData: WebsiteData = JSON.parse(JSON.stringify(defaultWebsiteData));
 let lastPublishedTimestamp: string = new Date(Date.now() - 86400000).toISOString();
@@ -34,10 +64,18 @@ export const publishService = {
    * Get the current published snapshot from Supabase database.
    * Supabase is the single persistent source of truth.
    */
-  async getPublishedSnapshot(): Promise<WebsiteData> {
+  async getPublishedSnapshot(): Promise<WebsiteData | null> {
+    const hasLocalSnapshot = (() => {
+      try {
+        return localStorage.getItem(PUBLISHED_STORAGE_KEY) !== null;
+      } catch {
+        return false;
+      }
+    })();
+
     if (!isSupabaseConfigured) {
       console.info('[CMS] Supabase not configured. Using local memory/storage snapshot.');
-      return JSON.parse(JSON.stringify(memoryPublishedData));
+      return hasLocalSnapshot ? JSON.parse(JSON.stringify(memoryPublishedData)) : null;
     }
 
     try {
@@ -67,12 +105,16 @@ export const publishService = {
         console.warn(`[CMS] Supabase website_published query note: ${error.message} (${error.code})`);
       }
 
-      // If published table is empty or fresh, fallback to memory
-      console.info('[CMS] Returning current memory snapshot.');
-      return JSON.parse(JSON.stringify(memoryPublishedData));
+      // Fallback to localStorage snapshot only if one was previously published
+      if (hasLocalSnapshot) {
+        console.info('[CMS] Returning cached localStorage published snapshot.');
+        return JSON.parse(JSON.stringify(memoryPublishedData));
+      }
+
+      return null;
     } catch (err: any) {
       console.error('[CMS] Error fetching published snapshot:', err);
-      return JSON.parse(JSON.stringify(memoryPublishedData));
+      return hasLocalSnapshot ? JSON.parse(JSON.stringify(memoryPublishedData)) : null;
     }
   },
 
@@ -144,7 +186,7 @@ export const publishService = {
     });
 
     // 2. Check Hero Content
-    if (JSON.stringify(draft.hero) !== JSON.stringify(published.hero)) {
+    if (!deepEqual(draft.hero, published.hero)) {
       items.push({
         id: 'diff-hero',
         category: 'Content',
@@ -155,7 +197,7 @@ export const publishService = {
     }
 
     // 3. Check Creative Statement (About)
-    if (JSON.stringify(draft.about) !== JSON.stringify(published.about)) {
+    if (!deepEqual(draft.about, published.about)) {
       items.push({
         id: 'diff-about',
         category: 'Content',
@@ -166,7 +208,7 @@ export const publishService = {
     }
 
     // 4. Check Marquee Strip
-    if (JSON.stringify(draft.marquee) !== JSON.stringify(published.marquee)) {
+    if (!deepEqual(draft.marquee, published.marquee)) {
       items.push({
         id: 'diff-marquee',
         category: 'Content',
@@ -177,7 +219,7 @@ export const publishService = {
     }
 
     // 5. Check Philosophy
-    if (JSON.stringify(draft.philosophy) !== JSON.stringify(published.philosophy)) {
+    if (!deepEqual(draft.philosophy, published.philosophy)) {
       items.push({
         id: 'diff-philosophy',
         category: 'Content',
@@ -188,7 +230,7 @@ export const publishService = {
     }
 
     // 6. Check Skills Categories & Items
-    if (JSON.stringify(draft.skills) !== JSON.stringify(published.skills)) {
+    if (!deepEqual(draft.skills, published.skills)) {
       items.push({
         id: 'diff-skills',
         category: 'Skills',
@@ -199,7 +241,7 @@ export const publishService = {
     }
 
     // 7. Check Services
-    if (JSON.stringify(draft.services) !== JSON.stringify(published.services)) {
+    if (!deepEqual(draft.services, published.services)) {
       items.push({
         id: 'diff-services',
         category: 'Services',
@@ -210,7 +252,7 @@ export const publishService = {
     }
 
     // 8. Check Contact CTA
-    if (JSON.stringify(draft.contact) !== JSON.stringify(published.contact)) {
+    if (!deepEqual(draft.contact, published.contact)) {
       items.push({
         id: 'diff-contact',
         category: 'Content',
@@ -221,7 +263,7 @@ export const publishService = {
     }
 
     // 9. Check Footer & Social Links
-    if (JSON.stringify(draft.footer) !== JSON.stringify(published.footer)) {
+    if (!deepEqual(draft.footer, published.footer)) {
       items.push({
         id: 'diff-footer',
         category: 'Content',
@@ -232,7 +274,7 @@ export const publishService = {
     }
 
     // 10. Check Profile Information
-    if (JSON.stringify(draft.profile) !== JSON.stringify(published.profile)) {
+    if (!deepEqual(draft.profile, published.profile)) {
       items.push({
         id: 'diff-profile',
         category: 'Content',
@@ -243,7 +285,7 @@ export const publishService = {
     }
 
     // 11. Check Header & Navigation
-    if (JSON.stringify(draft.header) !== JSON.stringify(published.header)) {
+    if (!deepEqual(draft.header, published.header)) {
       items.push({
         id: 'diff-header',
         category: 'Header',
@@ -254,7 +296,7 @@ export const publishService = {
     }
 
     // 12. Check Section Layout / Reordering / Visibility
-    if (JSON.stringify(draft.settings?.sections) !== JSON.stringify(published.settings?.sections)) {
+    if (!deepEqual(draft.settings?.sections, published.settings?.sections)) {
       items.push({
         id: 'diff-sections',
         category: 'Sections',
@@ -280,7 +322,7 @@ export const publishService = {
       seo: published.settings?.seo,
     };
 
-    if (JSON.stringify(draftGeneral) !== JSON.stringify(pubGeneral)) {
+    if (!deepEqual(draftGeneral, pubGeneral)) {
       items.push({
         id: 'diff-settings',
         category: 'Settings',
@@ -389,7 +431,7 @@ export const publishService = {
   /**
    * Revert working draft back to the current published snapshot
    */
-  async revertDraftToPublished(): Promise<WebsiteData> {
+  async revertDraftToPublished(): Promise<WebsiteData | null> {
     const published = await this.getPublishedSnapshot();
     activityService
       .logActivity({
@@ -400,7 +442,7 @@ export const publishService = {
         status: 'Draft',
       })
       .catch(() => {});
-    return JSON.parse(JSON.stringify(published));
+    return published ? JSON.parse(JSON.stringify(published)) : null;
   },
 };
 

@@ -904,7 +904,7 @@ export const ProjectEditor: React.FC<ProjectEditorProps> = ({ mode }) => {
                 >
                   <div className="aspect-[16/10] rounded-lg overflow-hidden bg-surface relative">
                     <img src={imgUrl} alt={`Gallery item ${index + 1}`} className="w-full h-full object-cover" />
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-background/80 backdrop-blur-xs font-mono text-[10px] text-foreground font-bold">
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-background/95 font-mono text-[10px] text-foreground font-bold">
                       #{index + 1}
                     </span>
                   </div>

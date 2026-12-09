@@ -62,7 +62,7 @@ export const Search = React.forwardRef<HTMLInputElement, SearchProps>(
           placeholder={placeholder}
           aria-label={ariaLabel}
           className={cn(
-            'w-full min-h-[40px] pl-10 pr-10 py-2 text-sm rounded-xl font-normal transition-all',
+            'w-full min-h-10 pl-10 pr-10 py-2 text-sm rounded-xl font-normal transition-all',
             'bg-[var(--color-background-secondary)] text-[var(--color-text-primary)]',
             'border border-[var(--color-border-default)]',
             'placeholder:text-[var(--color-text-tertiary)]/70',

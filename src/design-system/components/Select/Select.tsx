@@ -79,7 +79,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-invalid={hasError}
             aria-describedby={describedBy || undefined}
             className={cn(
-              'w-full min-h-[40px] pl-3.5 pr-10 py-2 text-sm rounded-xl font-normal transition-all appearance-none cursor-pointer',
+              'w-full min-h-10 pl-3.5 pr-10 py-2 text-sm rounded-xl font-normal transition-all appearance-none cursor-pointer',
               'bg-[var(--color-background-secondary)] text-[var(--color-text-primary)]',
               'border border-[var(--color-border-default)]',
               'focus:outline-2 focus:outline-[var(--color-focus-default)] focus:outline-offset-2 focus:border-[var(--color-border-strong)]',
@@ -121,7 +121,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         )}
 
         {!hasError && !hasSuccess && helperText && (
-          <p id={helperId} className="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+          <p id={helperId} className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
             {helperText}
           </p>
         )}

@@ -710,7 +710,7 @@ export const SkillsManager: React.FC = () => {
                   {/* Category Drag Handle */}
                   <button
                     type="button"
-                    className="cursor-grab active:cursor-grabbing text-muted hover:text-foreground p-1 rounded hover:bg-background transition-colors min-w-[32px] min-h-[32px] inline-flex items-center justify-center"
+                    className="cursor-grab active:cursor-grabbing text-muted hover:text-foreground p-1 rounded hover:bg-background transition-colors min-w-8 min-h-8 inline-flex items-center justify-center"
                     title="Drag to reorder category"
                     aria-label="Drag to reorder category"
                   >
@@ -913,7 +913,7 @@ export const SkillsManager: React.FC = () => {
                             <div className="flex items-center gap-3 min-w-0">
                               <button
                                 type="button"
-                                className="cursor-grab active:cursor-grabbing text-muted group-hover:text-foreground p-1 rounded hover:bg-background transition-colors shrink-0 min-w-[28px] min-h-[28px] inline-flex items-center justify-center"
+                                className="cursor-grab active:cursor-grabbing text-muted group-hover:text-foreground p-1 rounded hover:bg-background transition-colors shrink-0 min-w-7 min-h-7 inline-flex items-center justify-center"
                                 title="Drag to reorder skill"
                                 aria-label="Drag to reorder skill"
                               >

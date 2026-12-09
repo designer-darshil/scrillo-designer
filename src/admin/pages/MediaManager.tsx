@@ -257,7 +257,7 @@ export const MediaManager: React.FC = () => {
         {previewAsset && (
           <div className="space-y-5">
             {/* Image Box */}
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden border border-border bg-background flex items-center justify-center">
+            <div className="relative aspect-[16/10] sm:aspect-video rounded-xl overflow-hidden border border-border bg-background flex items-center justify-center">
               <img
                 src={previewAsset.url}
                 alt={previewAsset.name}
@@ -518,7 +518,7 @@ export const MediaManager: React.FC = () => {
                 />
 
                 {/* Overlay Preview Trigger */}
-                <div className="absolute inset-0 bg-background/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+                <div className="absolute inset-0 bg-background/85 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
                   <Badge variant="neutral" className="gap-1 shadow-xs font-semibold">
                     <Eye className="w-3.5 h-3.5" />
                     <span>Inspect</span>
@@ -526,7 +526,7 @@ export const MediaManager: React.FC = () => {
                 </div>
 
                 {/* Format Tag */}
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-background/80 backdrop-blur-xs text-[9px] font-mono font-bold uppercase text-foreground">
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-background/95 text-[9px] font-mono font-bold uppercase text-foreground">
                   {asset.format}
                 </span>
               </div>

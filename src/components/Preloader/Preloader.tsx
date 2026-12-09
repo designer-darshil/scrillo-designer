@@ -265,7 +265,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
       {/* ========================================== */}
       {/* <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-full h-[1px] bg-border/30 overflow-hidden"
+        className="absolute bottom-0 left-0 w-full h-px bg-border/30 overflow-hidden"
       >
         <div
           ref={hairlineRef}

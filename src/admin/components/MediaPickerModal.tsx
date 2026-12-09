@@ -266,7 +266,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
                         alt={item.name}
                         className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"
                       />
-                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-[var(--color-background-primary)]/80 backdrop-blur-xs font-mono text-[9px] text-[var(--color-text-primary)] font-semibold uppercase">
+                      <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-sm bg-[var(--color-background-primary)]/95 font-mono text-[9px] text-[var(--color-text-primary)] font-semibold uppercase">
                         {item.format}
                       </span>
                     </div>

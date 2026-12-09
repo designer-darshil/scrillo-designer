@@ -90,7 +90,7 @@ export const Pagination: React.FC<PaginationProps> = ({
               aria-current={isCurrent ? 'page' : undefined}
               aria-label={`Page ${pageNum}`}
               className={cn(
-                'min-w-[32px] h-8 px-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer',
+                'min-w-8 h-8 px-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer',
                 'focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)]',
                 isCurrent
                   ? 'bg-[var(--color-action-primary)] text-[var(--color-text-inverse)] font-bold shadow-xs'

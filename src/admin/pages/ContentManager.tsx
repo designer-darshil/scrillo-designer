@@ -655,7 +655,7 @@ export const ContentManager: React.FC = () => {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all whitespace-nowrap min-h-[44px] ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all whitespace-nowrap min-h-11 ${
                 isActive
                   ? 'bg-background text-foreground font-bold shadow-xs border border-border/80'
                   : 'text-muted hover:text-foreground hover:bg-background/40'

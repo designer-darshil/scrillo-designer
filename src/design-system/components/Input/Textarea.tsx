@@ -74,7 +74,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             aria-invalid={hasError}
             aria-describedby={describedBy || undefined}
             className={cn(
-              'w-full p-3.5 text-sm rounded-xl font-normal transition-all resize-y min-h-[80px]',
+              'w-full p-3.5 text-sm rounded-xl font-normal transition-all resize-y min-h-20',
               'bg-[var(--color-background-secondary)] text-[var(--color-text-primary)]',
               'border border-[var(--color-border-default)]',
               'placeholder:text-[var(--color-text-tertiary)]/70',
@@ -106,7 +106,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
 
         {!hasError && !hasSuccess && helperText && (
-          <p id={helperId} className="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+          <p id={helperId} className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
             {helperText}
           </p>
         )}

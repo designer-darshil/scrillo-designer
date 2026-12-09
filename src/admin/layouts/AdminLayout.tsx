@@ -283,13 +283,13 @@ export const AdminLayout: React.FC = () => {
       {mobileDrawerOpen && (
         <div
           onClick={() => setMobileDrawerOpen(false)}
-          className="fixed inset-0 z-40 bg-[var(--color-background-overlay)] backdrop-blur-xs lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-[var(--color-background-overlay)] lg:hidden transition-opacity"
           aria-hidden="true"
         />
       )}
 
       {/* Mobile Top App Bar */}
-      <div className="lg:hidden flex items-center justify-between px-3.5 py-2.5 border-b border-[var(--color-border-default)] bg-[var(--color-background-secondary)]/95 backdrop-blur-md sticky top-0 z-30">
+      <div className="lg:hidden flex items-center justify-between px-3.5 py-2.5 border-b border-[var(--color-border-default)] bg-[var(--color-background-secondary)] sticky top-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
           <Button
             variant="icon"
@@ -337,7 +337,7 @@ export const AdminLayout: React.FC = () => {
             href="/?preview=true"
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg border border-[var(--color-border-default)] text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-background-elevated)]"
+            className="min-h-8 min-w-8 flex items-center justify-center rounded-lg border border-[var(--color-border-default)] text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-background-elevated)]"
             title="Preview Draft Website"
             aria-label="Preview Draft Website"
           >
@@ -388,7 +388,7 @@ export const AdminLayout: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(false)}
-              className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-background-elevated)] lg:hidden"
+              className="min-h-8 min-w-8 flex items-center justify-center rounded-lg text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-background-elevated)] lg:hidden"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -562,7 +562,7 @@ export const AdminLayout: React.FC = () => {
       {/* Main Container */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar (Desktop & Tablet) */}
-        <header className="hidden lg:flex items-center justify-between px-8 py-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-background-secondary)]/90 backdrop-blur-md sticky top-0 z-20">
+        <header className="hidden lg:flex items-center justify-between px-8 py-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-background-secondary)] sticky top-0 z-20">
           {/* Breadcrumb / Page Title */}
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-[var(--color-text-tertiary)] uppercase">Admin /</span>

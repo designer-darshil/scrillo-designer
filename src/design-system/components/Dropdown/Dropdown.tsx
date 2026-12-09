@@ -97,7 +97,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
           tabIndex={-1}
           aria-orientation="vertical"
           className={cn(
-            'absolute z-50 mt-1.5 w-56 rounded-xl border p-1 shadow-lg backdrop-blur-md',
+            'absolute z-50 mt-1.5 w-56 rounded-xl border p-1 shadow-lg',
             'bg-[var(--color-background-secondary)] text-[var(--color-text-primary)] border-[var(--color-border-default)]',
             'animate-in fade-in zoom-in-95 duration-100 focus:outline-none',
             align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left',

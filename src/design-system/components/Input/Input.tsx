@@ -82,7 +82,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={hasError}
             aria-describedby={describedBy || undefined}
             className={cn(
-              'w-full min-h-[40px] px-3.5 py-2 text-sm rounded-xl font-normal transition-all',
+              'w-full min-h-10 px-3.5 py-2 text-sm rounded-xl font-normal transition-all',
               'bg-[var(--color-background-secondary)] text-[var(--color-text-primary)]',
               'border border-[var(--color-border-default)]',
               'placeholder:text-[var(--color-text-tertiary)]/70',
@@ -124,7 +124,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {!hasError && !hasSuccess && helperText && (
-          <p id={helperId} className="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+          <p id={helperId} className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
             {helperText}
           </p>
         )}

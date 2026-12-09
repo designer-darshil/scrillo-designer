@@ -93,7 +93,7 @@ export const IconPicker: React.FC<IconPickerProps> = ({ value, onChange }) => {
               key={name}
               type="button"
               onClick={() => onChange(name)}
-              className={`p-2 min-h-[44px] rounded-lg border flex flex-col items-center justify-center gap-1 transition-all ${
+              className={`p-2 min-h-11 rounded-lg border flex flex-col items-center justify-center gap-1 transition-all ${
                 isSelected
                   ? 'border-foreground bg-foreground text-background shadow-xs ring-1 ring-foreground'
                   : 'border-border bg-surface text-muted hover:text-foreground hover:border-foreground/40'

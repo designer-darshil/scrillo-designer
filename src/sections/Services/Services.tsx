@@ -123,7 +123,7 @@ export const Services: React.FC<ServicesProps> = ({ services: propServices }) =>
               className="service-row group relative border-t border-border py-10 sm:py-14 lg:py-16 hover:bg-surface/40 transition-colors duration-300"
             >
               {/* Animated Bottom/Top Underline Accent */}
-              <span className="absolute left-0 top-0 w-full h-[1px] bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none z-10" />
+              <span className="absolute left-0 top-0 w-full h-px bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none z-10" />
 
               <div className="page-container editorial-grid items-start gap-y-6">
                 {/* Left Column (2 Cols Desktop): Number */}

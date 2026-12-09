@@ -76,7 +76,7 @@ export const Modal: React.FC<ModalProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[var(--color-background-overlay)] backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[var(--color-background-overlay)] transition-opacity animate-in fade-in duration-200"
         onClick={() => closeOnBackdropClick && onClose()}
         aria-hidden="true"
       />

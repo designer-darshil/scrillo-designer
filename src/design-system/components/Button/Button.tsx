@@ -69,10 +69,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     // Size Classes
     const sizeClasses: Record<ButtonSize, string> = {
-      xs: variant === 'icon' ? 'w-7 h-7 p-1 rounded-md' : 'min-h-[28px] px-2.5 py-0.5 text-[11px] rounded-lg gap-1',
-      sm: variant === 'icon' ? 'w-8 h-8 p-1.5 rounded-lg' : 'min-h-[32px] px-3 py-1 text-xs rounded-lg gap-1.5',
-      md: variant === 'icon' ? 'w-10 h-10 p-2 rounded-xl' : 'min-h-[40px] px-4 py-2 text-sm rounded-xl gap-2',
-      lg: variant === 'icon' ? 'w-12 h-12 p-3 rounded-xl' : 'min-h-[48px] px-6 py-2.5 text-base rounded-xl gap-2.5',
+      xs: variant === 'icon' ? 'w-7 h-7 p-1 rounded-md' : 'min-h-7 px-2.5 py-0.5 text-[11px] rounded-lg gap-1',
+      sm: variant === 'icon' ? 'w-8 h-8 p-1.5 rounded-lg' : 'min-h-8 px-3 py-1 text-xs rounded-lg gap-1.5',
+      md: variant === 'icon' ? 'w-10 h-10 p-2 rounded-xl' : 'min-h-10 px-4 py-2 text-sm rounded-xl gap-2',
+      lg: variant === 'icon' ? 'w-12 h-12 p-3 rounded-xl' : 'min-h-12 px-6 py-2.5 text-base rounded-xl gap-2.5',
     };
 
     // Variant Classes

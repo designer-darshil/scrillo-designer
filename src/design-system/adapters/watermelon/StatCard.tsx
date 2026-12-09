@@ -42,7 +42,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       )}
     >
       {/* Background Subtle Gradient Glow */}
-      <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[var(--color-action-primary)]/5 blur-2xl group-hover:bg-[var(--color-action-primary)]/10 transition-colors" />
+      {/* Subtle ambient corner glow removed for matte finish */}
 
       {/* Top Header: Title & Icon */}
       <div className="flex items-center justify-between gap-4">

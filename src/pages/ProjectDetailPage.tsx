@@ -90,15 +90,17 @@ export const ProjectDetailPage: React.FC = () => {
 
       {/* Main Case Study Content */}
       <main className="flex-1 py-12 sm:py-20">
-        <div className="page-container max-w-5xl space-y-12">
+        <div className="page-container space-y-12">
           {/* Header */}
           <div className="space-y-4">
             <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
               <span className="text-foreground font-semibold">
-                [{project.number || String(currentIndex + 1).padStart(2, '0')}]
+                {project.number || String(currentIndex + 1).padStart(2, '0')}
               </span>
+              <span className="text-border" aria-hidden="true">—</span>
               <span>CASE STUDY</span>
-              <span>// {project.year}</span>
+              <span className="text-border" aria-hidden="true">·</span>
+              <span>{project.year}</span>
             </div>
 
             <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tighter text-foreground leading-[0.95]">
@@ -157,10 +159,13 @@ export const ProjectDetailPage: React.FC = () => {
 
           {/* Overview */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                [PROJECT OVERVIEW]
+            <div className="lg:col-span-4 space-y-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-muted block">
+                PROJECT OVERVIEW
               </span>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted/80">
+                {project.category} · {project.year}
+              </p>
             </div>
             <div className="lg:col-span-8 space-y-6">
               <p className="text-body-editorial text-foreground/90 font-light leading-relaxed">
@@ -170,13 +175,13 @@ export const ProjectDetailPage: React.FC = () => {
               {project.services && project.services.length > 0 && (
                 <div className="space-y-3 pt-2">
                   <span className="font-mono text-[11px] uppercase tracking-widest text-muted block">
-                    [DELIVERABLES]
+                    DELIVERABLES
                   </span>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-x-5 gap-y-2">
                     {project.services.map((srv) => (
                       <span
                         key={srv}
-                        className="px-3 py-1.5 border border-border font-mono text-xs uppercase tracking-wider text-foreground/90 bg-surface/30"
+                        className="font-mono text-xs uppercase tracking-wider text-foreground/90 border-b border-border pb-1"
                       >
                         {srv}
                       </span>
@@ -193,7 +198,11 @@ export const ProjectDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 px-6 py-3.5 bg-foreground text-background font-mono text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity"
                   >
-                    <span>VISIT LIVE PROJECT</span>
+                    <span>
+                      {project.link.includes('dribbble.com') || project.link.includes('behance.net')
+                        ? 'VIEW CASE STUDY'
+                        : 'VISIT LIVE PROJECT'}
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

@@ -10,10 +10,8 @@ interface SectionLabelProps {
 export const SectionLabel: React.FC<SectionLabelProps> = ({ number, title, className }) => {
   return (
     <div className={cn('section-label-bar', className)}>
-      <span className="flex items-center gap-2">
-        <span className="w-1 h-1 bg-foreground inline-block" />
-        <span>[{number}]</span>
-      </span>
+      <span className="text-muted font-medium tracking-widest">{number}</span>
+      <span className="text-border select-none" aria-hidden="true">—</span>
       <span className="text-foreground/90 font-medium tracking-meta">{title}</span>
     </div>
   );

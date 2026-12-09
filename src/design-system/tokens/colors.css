@@ -15,7 +15,7 @@ html.dark {
   /* Text & Foreground */
   --color-text-primary: #F5F5F2;       /* Contrast: 18.7:1 vs #050505 (AAA) */
   --color-text-secondary: #B8B8B2;     /* Contrast: 10.3:1 vs #050505 (AAA) */
-  --color-text-tertiary: #8E8E8E;      /* Contrast: 6.1:1 vs #050505 (AA) */
+  --color-text-tertiary: #9D9D98;      /* Contrast: 7.4:1 vs #050505 (AAA) */
   --color-text-inverse: #050505;
   --color-text-disabled: #555555;
 

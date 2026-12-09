@@ -89,9 +89,12 @@ export const Statement: React.FC<StatementProps> = ({
     >
       {/* Top Header Label */}
       <div className="page-container mb-8 sm:mb-12">
-        <div ref={labelRef}>
+        <div ref={labelRef} className="space-y-4">
           <SectionLabel number={sectionNumber} title={sectionLabel} />
-          <h2 className="sr-only">About Me — Darshil S. Bhuva UI/UX Designer & Web Designer</h2>
+          <h2 className="text-heading-section font-bold uppercase tracking-heading leading-[0.92] text-foreground">
+            <span className="block">ABOUT</span>
+            <span className="block text-muted">THE DESIGNER</span>
+          </h2>
         </div>
       </div>
 
@@ -136,7 +139,7 @@ export const Statement: React.FC<StatementProps> = ({
             {profile.objective && (
               <div className="pt-4 border-t border-border/40 max-w-3xl">
                 <span className="font-mono text-[11px] uppercase tracking-widest text-muted block mb-2">
-                  [DESIGN OBJECTIVE]
+                  DESIGN OBJECTIVE
                 </span>
                 <blockquote className="font-serif italic text-base sm:text-lg text-muted leading-relaxed">
                   “{profile.objective}”

@@ -220,7 +220,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-meta text-muted"
         >
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-status-success inline-block" />
+            <span className="w-1.5 h-1.5 bg-foreground inline-block" aria-hidden="true" />
             <span className="text-foreground/90">{availability}</span>
           </div>
 

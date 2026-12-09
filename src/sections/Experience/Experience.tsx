@@ -83,46 +83,49 @@ export const Experience: React.FC<ExperienceProps> = ({
     >
       {/* Top Section Header */}
       <div className="page-container mb-8 sm:mb-12">
-        <div ref={labelRef}>
+        <div ref={labelRef} className="space-y-4">
           <SectionLabel number={sectionNumber} title="CAREER & EDUCATION" />
-          <h2 className="sr-only">Professional Experience and Academic Background</h2>
+          <h2 className="text-heading-section font-bold uppercase tracking-heading leading-[0.92] text-foreground">
+            <span className="block">CAREER &amp;</span>
+            <span className="block text-muted">EDUCATION</span>
+          </h2>
         </div>
       </div>
 
-      {/* Main 2-Column Editorial Grid: Experience + Education */}
+      {/* Main 2-Column Editorial Ledger: Experience + Education */}
       <div ref={gridRef} className="page-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column (7 Cols): Professional Experience */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="lg:col-span-7">
+            <div className="flex items-center justify-between pb-4">
               <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                [PROFESSIONAL EXPERIENCE]
+                EXPERIENCE
               </span>
-              <span className="font-mono text-xs text-foreground/80 font-semibold">
-                {experienceList.length} POSITIONS
+              <span className="font-mono text-xs text-foreground/80 font-medium">
+                {String(experienceList.length).padStart(2, '0')} ROLES
               </span>
             </div>
 
-            <div className="space-y-6">
+            <div className="border-b border-border">
               {experienceList.map((exp, idx) => (
                 <article
                   key={exp.id || idx}
-                  className="timeline-card group relative p-6 sm:p-8 rounded-none border border-border bg-surface/30 hover:bg-surface/70 hover:border-foreground/40 transition-all duration-300"
+                  className="timeline-card group py-6 sm:py-7 border-t border-border transition-colors duration-200 hover:bg-surface/30 px-2 -mx-2"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
-                    <h3 className="font-sans text-xl sm:text-2xl font-bold uppercase tracking-tight text-foreground group-hover:text-foreground">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-2">
+                    <h3 className="font-sans text-lg sm:text-xl font-bold uppercase tracking-tight text-foreground">
                       {exp.company}
                     </h3>
-                    <span className="font-mono text-xs text-muted tracking-wider">
+                    <span className="font-mono text-xs text-muted tracking-wider shrink-0">
                       {exp.period}
                     </span>
                   </div>
 
-                  <div className="font-mono text-xs uppercase tracking-widest text-muted mb-4 font-semibold">
+                  <div className="font-mono text-xs uppercase tracking-widest text-foreground/80 mb-3">
                     {exp.role}
                   </div>
 
-                  <p className="text-body-editorial text-sm sm:text-base text-muted font-light leading-relaxed">
+                  <p className="text-body-editorial text-sm sm:text-base text-muted font-light leading-relaxed max-w-2xl">
                     {exp.description}
                   </p>
                 </article>
@@ -131,24 +134,24 @@ export const Experience: React.FC<ExperienceProps> = ({
           </div>
 
           {/* Right Column (5 Cols): Education Milestones */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="lg:col-span-5">
+            <div className="flex items-center justify-between pb-4">
               <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                [EDUCATION & FOUNDATION]
+                EDUCATION
               </span>
-              <span className="font-mono text-xs text-foreground/80 font-semibold">
-                {educationList.length} MILESTONES
+              <span className="font-mono text-xs text-foreground/80 font-medium">
+                {String(educationList.length).padStart(2, '0')} MILESTONES
               </span>
             </div>
 
-            <div className="space-y-6">
+            <div className="border-b border-border">
               {educationList.map((edu, idx) => (
                 <article
                   key={edu.id || idx}
-                  className="timeline-card group relative p-6 sm:p-8 rounded-none border border-border bg-surface/30 hover:bg-surface/70 hover:border-foreground/40 transition-all duration-300"
+                  className="timeline-card group py-5 sm:py-6 border-t border-border transition-colors duration-200 hover:bg-surface/30 px-2 -mx-2"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
-                    <h3 className="font-sans text-lg sm:text-xl font-bold uppercase tracking-tight text-foreground">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-1.5">
+                    <h3 className="font-sans text-base sm:text-lg font-bold uppercase tracking-tight text-foreground">
                       {edu.institution}
                     </h3>
                     <span className="font-mono text-xs text-muted tracking-wider shrink-0">
@@ -157,7 +160,7 @@ export const Experience: React.FC<ExperienceProps> = ({
                   </div>
 
                   {edu.location && (
-                    <div className="font-mono text-xs uppercase text-muted/80 mb-3">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
                       {edu.location}
                     </div>
                   )}

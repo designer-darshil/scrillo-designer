@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { animate, stagger } from "animejs";
-import { ArrowUp, Asterisk } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { MagneticButton } from "../MagneticButton/MagneticButton";
 import { gsap } from "../../animations/gsapConfig";
 import { useWebsiteData } from "../../hooks/useWebsiteData";
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
           {/* Col 1: Location */}
           <div className="footer-col space-y-4">
             <span className="font-mono text-meta text-muted block">
-              [01 // LOCATION]
+              01 — LOCATION
             </span>
             <div className="font-mono text-sm uppercase text-foreground leading-relaxed">
               <p className="font-semibold">{location}</p>
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
           {/* Col 2: Social Links with Animated Underline */}
           <div className="footer-col space-y-4">
             <span className="font-mono text-meta text-muted block">
-              [02 // SOCIAL]
+              02 — SOCIAL
             </span>
             <ul className="space-y-2">
               {socialList.map((item) => (
@@ -177,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
           {/* Col 3: Contact */}
           <div className="footer-col space-y-4">
             <span className="font-mono text-meta text-muted block">
-              [03 // CONTACT]
+              03 — CONTACT
             </span>
             <div className="space-y-2">
               <a
@@ -194,16 +194,8 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             </div>
           </div>
 
-          {/* Col 4: Rotating Symbol & Back to Top */}
-          <div className="footer-col flex flex-col justify-between items-start lg:items-end space-y-6">
-            <div className="flex items-center gap-3">
-              {/* Rotating Small Geometric Symbol */}
-              <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted">
-                <Asterisk className="w-4 h-4 animate-[spin_12s_linear_infinite]" />
-              </div>
-              <span className="font-mono text-meta text-muted">[TOP]</span>
-            </div>
-
+          {/* Col 4: Back to Top */}
+          <div className="footer-col flex flex-col justify-start items-start lg:items-end">
             <MagneticButton onClick={scrollToTop}>
               <button
                 type="button"
@@ -225,7 +217,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             <h2
               ref={brandRef}
               onMouseEnter={handleBrandHover}
-              className="font-sans text-[clamp(1.85rem,9vw,10rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.88] text-left select-none cursor-default"
+              className="font-sans text-[clamp(1.6rem,7.2vw,8.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.88] text-left whitespace-nowrap select-none cursor-default"
             >
               <span className="block overflow-hidden py-1">
                 <span className="footer-brand-inner inline-block will-change-transform">

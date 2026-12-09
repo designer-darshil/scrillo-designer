@@ -92,33 +92,28 @@ export const ContactPage: React.FC = () => {
             <span>BACK TO PORTFOLIO</span>
           </Link>
           <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            [INITIATE COLLABORATION]
+            INQUIRY
           </span>
         </div>
       </header>
 
       {/* Main Content */}
       <main className="flex-1 py-12 sm:py-20">
-        <div className="page-container max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="page-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Info */}
           <div className="lg:col-span-5 space-y-6">
             <span className="font-mono text-xs uppercase tracking-widest text-muted block">
-              [DIRECT INQUIRY]
+              DIRECT INQUIRY
             </span>
             <h1 className="font-sans text-3xl sm:text-5xl font-bold uppercase tracking-tighter leading-[0.95]">
               Start a Project
             </h1>
-            <p className="text-sm sm:text-base text-muted font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-muted font-light leading-relaxed max-w-md">
               Share your product goals, timeline, and scope. I typically respond within 24 hours.
             </p>
-            <div className="pt-4 border-t border-border space-y-2 font-mono text-xs">
-              <span className="text-muted block uppercase">EMAIL</span>
-              <a
-                href={`mailto:${recipientEmail}`}
-                className="text-foreground underline underline-offset-4 break-all"
-              >
-                {recipientEmail}
-              </a>
+            <div className="pt-4 border-t border-border space-y-1.5 font-mono text-xs text-muted uppercase tracking-wider">
+              <span className="block text-foreground/90">AVAILABILITY: OPEN FOR COMMISSIONS</span>
+              <span className="block">SURAT, INDIA · UTC +05:30</span>
             </div>
           </div>
 

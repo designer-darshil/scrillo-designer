@@ -124,8 +124,8 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
     let prevMouseX = 0;
 
     const onMouseMove = (e: MouseEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+      targetX = Math.max(220, Math.min(window.innerWidth - 220, e.clientX));
+      targetY = Math.max(170, Math.min(window.innerHeight - 140, e.clientY));
       lastPointerRef.current = { x: e.clientX, y: e.clientY };
 
       // Safety check: if preview is visible but cursor is outside rows container, hide it
@@ -319,8 +319,8 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
 
       {/* Section Bottom Meta */}
       <div className="page-container pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-meta text-muted">
-        <span>ARCHIVE COUNT: {String(projects.length).padStart(2, '0')} REPOSITORIES</span>
-        <span>ALL RIGHTS & ARTIFACTS RESERVED</span>
+        <span>{String(projects.length).padStart(2, '0')} SELECTED CASE STUDIES</span>
+        <span>UI/UX &amp; WEB DESIGN ARCHIVE</span>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 import { WebsiteData } from '../../types';
 import { defaultWebsiteData } from '../../data/defaultWebsiteData';
 import { activityService } from './activityService';
@@ -302,7 +303,7 @@ export const mediaService = {
           return newAsset;
         }
       } catch (err) {
-        console.warn('Supabase storage upload error, fallback to local store:', err);
+        internalLog.warn('Supabase storage upload error, fallback to local store:', err);
       }
     }
 

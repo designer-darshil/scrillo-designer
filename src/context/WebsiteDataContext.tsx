@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { internalLog } from '../utils/logger';
 import {
   WebsiteData,
   HeroContent,
@@ -155,7 +156,7 @@ export const WebsiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         publishService.getPublishedSnapshot(),
       ]);
 
-      console.info('[CMS] Refreshing website data from Supabase / services...');
+      internalLog.info('[CMS] Refreshing website data from Supabase / services...');
       const resolvedDraft: WebsiteData = {
         settings: settings || defaultWebsiteData.settings,
         profile: remoteData.profile || defaultWebsiteData.profile!,
@@ -179,14 +180,14 @@ export const WebsiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       setData(resolvedDraft);
 
       if (publishedSnapshot) {
-        console.info('[CMS] Setting publishedData from Supabase published snapshot.');
+        internalLog.info('[CMS] Setting publishedData from Supabase published snapshot.');
         setPublishedData(publishedSnapshot);
       } else {
-        console.info('[CMS] No published snapshot found yet; initializing publishedData from live database entities.');
+        internalLog.info('[CMS] No published snapshot found yet; initializing publishedData from live database entities.');
         setPublishedData(resolvedDraft);
       }
     } catch (err: any) {
-      console.error('[CMS] Error during refreshData:', err);
+      internalLog.error('[CMS] Error during refreshData:', err);
       setError(err?.message || 'Failed to load website data');
     } finally {
       setLoading(false);

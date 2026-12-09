@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 
 export type ActivityAction =
   | 'Project created'
@@ -133,7 +134,7 @@ export const activityService = {
           },
         ]);
       } catch (err) {
-        console.warn('Supabase activity log insert warning:', err);
+        internalLog.warn('Supabase activity log insert warning:', err);
       }
     }
 

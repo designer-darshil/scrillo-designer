@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 import { WebsiteSettings, SectionId, SectionSettings } from '../../types';
 import { defaultWebsiteData } from '../../data/defaultWebsiteData';
 import { activityService } from './activityService';
@@ -85,12 +86,12 @@ export const settingsService = {
    */
   async getSettings(): Promise<WebsiteSettings> {
     if (!isSupabaseConfigured) {
-      console.info('[CMS] Supabase not configured. Using local memory settings.');
+      internalLog.info('[CMS] Supabase not configured. Using local memory settings.');
       return { ...memorySettingsStore };
     }
 
     try {
-      console.info('[CMS] Fetching settings from Supabase (public.site_settings)...');
+      internalLog.info('[CMS] Fetching settings from Supabase (public.site_settings)...');
       const { data, error } = await supabase
         .from('site_settings')
         .select('settings')
@@ -98,7 +99,7 @@ export const settingsService = {
         .maybeSingle();
 
       if (!error && data?.settings) {
-        console.info('[CMS] Successfully loaded settings from Supabase database.');
+        internalLog.info('[CMS] Successfully loaded settings from Supabase database.');
         const mergedSections = normalizeSectionSettings(data.settings.sections);
         memorySettingsStore = {
           ...defaultSettings,
@@ -122,7 +123,7 @@ export const settingsService = {
         .select('*');
 
       if (!secError && sectionRows && sectionRows.length > 0) {
-        console.info('[CMS] Loaded section layout from section_settings table.');
+        internalLog.info('[CMS] Loaded section layout from section_settings table.');
         const sectionMap: Partial<SectionSettings> = {};
         sectionRows.forEach((r: any) => {
           if (r.section_key) {
@@ -139,7 +140,7 @@ export const settingsService = {
 
       return { ...memorySettingsStore };
     } catch (err) {
-      console.error('[CMS] Error fetching settings:', err);
+      internalLog.error('[CMS] Error fetching settings:', err);
       return { ...memorySettingsStore };
     }
   },
@@ -169,14 +170,14 @@ export const settingsService = {
     if (!isSupabaseConfigured) return true;
 
     try {
-      console.info('[CMS] Saving settings and section layout to Supabase database...');
+      internalLog.info('[CMS] Saving settings and section layout to Supabase database...');
       // 1. Save to site_settings table
       const { error: settingsError } = await supabase
         .from('site_settings')
         .upsert({ id: 1, settings: normalizedSettings, updated_at: new Date().toISOString() });
 
       if (settingsError) {
-        console.warn('[CMS] site_settings upsert note:', settingsError.message);
+        internalLog.warn('[CMS] site_settings upsert note:', settingsError.message);
       }
 
       // 2. Also keep section_settings relational table in sync
@@ -190,13 +191,13 @@ export const settingsService = {
         }));
         await supabase.from('section_settings').upsert(sectionRows, { onConflict: 'section_key' });
       } catch (secErr) {
-        console.warn('[CMS] section_settings sync note:', secErr);
+        internalLog.warn('[CMS] section_settings sync note:', secErr);
       }
 
-      console.info('[CMS] Successfully saved settings and section layout to Supabase.');
+      internalLog.info('[CMS] Successfully saved settings and section layout to Supabase.');
       return !settingsError;
     } catch (err) {
-      console.error('[CMS] Failed to save settings to Supabase:', err);
+      internalLog.error('[CMS] Failed to save settings to Supabase:', err);
       return false;
     }
   },

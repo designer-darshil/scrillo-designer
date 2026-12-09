@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 import { Project } from '../../types';
 import { defaultWebsiteData } from '../../data/defaultWebsiteData';
 import { activityService } from './activityService';
@@ -88,12 +89,12 @@ export const projectService = {
     try {
       const { data, error } = await supabase.from('projects').insert([newProject]).select().single();
       if (error) {
-        console.warn('Supabase project insert failed, fallback to memory store:', error);
+        internalLog.warn('Supabase project insert failed, fallback to memory store:', error);
         return newProject;
       }
       return data as Project;
     } catch (err) {
-      console.warn('Supabase project insert error:', err);
+      internalLog.warn('Supabase project insert error:', err);
       return newProject;
     }
   },
@@ -141,12 +142,12 @@ export const projectService = {
         .eq('id', id);
 
       if (error) {
-        console.warn('Supabase project update warning, applied to memory:', error);
+        internalLog.warn('Supabase project update warning, applied to memory:', error);
         return true;
       }
       return true;
     } catch (err) {
-      console.warn('Supabase update error:', err);
+      internalLog.warn('Supabase update error:', err);
       return true;
     }
   },

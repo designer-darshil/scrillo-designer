@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 import {
   HeroContent,
   AboutContent,
@@ -60,7 +61,7 @@ export const websiteService = {
    */
   async getWebsiteData(): Promise<Partial<WebsiteData>> {
     if (!isSupabaseConfigured) {
-      console.info('[CMS] Supabase not configured. Using local memory store.');
+      internalLog.info('[CMS] Supabase not configured. Using local memory store.');
       return {
         profile: memoryStore.profile,
         header: memoryStore.header,
@@ -78,10 +79,10 @@ export const websiteService = {
     }
 
     try {
-      console.info('[CMS] Loading website content from Supabase (public.website_content)...');
+      internalLog.info('[CMS] Loading website content from Supabase (public.website_content)...');
       const { data, error } = await supabase.from('website_content').select('*');
       if (error) {
-        console.warn(`[CMS] website_content query note: ${error.message} (${error.code})`);
+        internalLog.warn(`[CMS] website_content query note: ${error.message} (${error.code})`);
         return {
           profile: memoryStore.profile,
           header: memoryStore.header,
@@ -99,7 +100,7 @@ export const websiteService = {
       }
 
       if (data && data.length > 0) {
-        console.info(`[CMS] Successfully loaded ${data.length} content sections from Supabase.`);
+        internalLog.info(`[CMS] Successfully loaded ${data.length} content sections from Supabase.`);
         const map: Record<string, any> = {};
         data.forEach((row: { section: string; content: any }) => {
           map[row.section] = row.content;
@@ -149,7 +150,7 @@ export const websiteService = {
         categories: memoryStore.categories,
       };
     } catch (err) {
-      console.error('[CMS] Error fetching website content:', err);
+      internalLog.error('[CMS] Error fetching website content:', err);
       return {
         profile: memoryStore.profile,
         header: memoryStore.header,
@@ -173,19 +174,19 @@ export const websiteService = {
   async persistSection(section: string, content: any): Promise<boolean> {
     if (!isSupabaseConfigured) return true;
     try {
-      console.info(`[CMS] Persisting section "${section}" to Supabase...`);
+      internalLog.info(`[CMS] Persisting section "${section}" to Supabase...`);
       const { error } = await supabase
         .from('website_content')
         .upsert({ section, content, updated_at: new Date().toISOString() }, { onConflict: 'section' });
 
       if (error) {
-        console.warn(`[CMS] Failed to persist section "${section}":`, error.message);
+        internalLog.warn(`[CMS] Failed to persist section "${section}":`, error.message);
         return false;
       }
-      console.info(`[CMS] Successfully persisted section "${section}" to database.`);
+      internalLog.info(`[CMS] Successfully persisted section "${section}" to database.`);
       return true;
     } catch (err) {
-      console.error(`[CMS] Error persisting section "${section}":`, err);
+      internalLog.error(`[CMS] Error persisting section "${section}":`, err);
       return false;
     }
   },

@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { internalLog } from '../../utils/logger';
 import { WebsiteData, ContentDiffItem, ContentDiffSummary, Project } from '../../types';
 import { defaultWebsiteData } from '../../data/defaultWebsiteData';
 import { websiteService } from './websiteService';
@@ -74,12 +75,12 @@ export const publishService = {
     })();
 
     if (!isSupabaseConfigured) {
-      console.info('[CMS] Supabase not configured. Using local memory/storage snapshot.');
+      internalLog.info('[CMS] Supabase not configured. Using local memory/storage snapshot.');
       return hasLocalSnapshot ? JSON.parse(JSON.stringify(memoryPublishedData)) : null;
     }
 
     try {
-      console.info('[CMS] Fetching published snapshot from Supabase (public.website_published)...');
+      internalLog.info('[CMS] Fetching published snapshot from Supabase (public.website_published)...');
       const { data, error } = await supabase
         .from('website_published')
         .select('content, published_at')
@@ -87,7 +88,7 @@ export const publishService = {
         .maybeSingle();
 
       if (!error && data?.content) {
-        console.info('[CMS] Successfully retrieved published snapshot from Supabase database.');
+        internalLog.info('[CMS] Successfully retrieved published snapshot from Supabase database.');
         memoryPublishedData = data.content as WebsiteData;
         if (data.published_at) {
           lastPublishedTimestamp = data.published_at;
@@ -102,18 +103,18 @@ export const publishService = {
       }
 
       if (error) {
-        console.warn(`[CMS] Supabase website_published query note: ${error.message} (${error.code})`);
+        internalLog.warn(`[CMS] Supabase website_published query note: ${error.message} (${error.code})`);
       }
 
       // Fallback to localStorage snapshot only if one was previously published
       if (hasLocalSnapshot) {
-        console.info('[CMS] Returning cached localStorage published snapshot.');
+        internalLog.info('[CMS] Returning cached localStorage published snapshot.');
         return JSON.parse(JSON.stringify(memoryPublishedData));
       }
 
       return null;
     } catch (err: any) {
-      console.error('[CMS] Error fetching published snapshot:', err);
+      internalLog.error('[CMS] Error fetching published snapshot:', err);
       return hasLocalSnapshot ? JSON.parse(JSON.stringify(memoryPublishedData)) : null;
     }
   },
@@ -360,7 +361,7 @@ export const publishService = {
     }
 
     if (isSupabaseConfigured) {
-      console.info('[CMS] Persisting published changes to Supabase database...');
+      internalLog.info('[CMS] Persisting published changes to Supabase database...');
       try {
         // 1. Primary snapshot upsert
         const { error: pubError } = await supabase.from('website_published').upsert({
@@ -371,9 +372,9 @@ export const publishService = {
         });
 
         if (pubError) {
-          console.warn('[CMS] website_published upsert note:', pubError.message);
+          internalLog.warn('[CMS] website_published upsert note:', pubError.message);
         } else {
-          console.info('[CMS] Successfully saved live snapshot to public.website_published table.');
+          internalLog.info('[CMS] Successfully saved live snapshot to public.website_published table.');
         }
 
         // 2. Also persist settings to site_settings table
@@ -410,7 +411,7 @@ export const publishService = {
           }
         }
       } catch (err) {
-        console.error('[CMS] Error during Supabase publish sync:', err);
+        internalLog.error('[CMS] Error during Supabase publish sync:', err);
       }
     }
 

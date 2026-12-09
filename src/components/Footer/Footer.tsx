@@ -1,10 +1,10 @@
-import React, { useEffect, useRef } from 'react';
-import { animate, stagger } from 'animejs';
-import { ArrowUp, Asterisk } from 'lucide-react';
-import { MagneticButton } from '../MagneticButton/MagneticButton';
-import { gsap } from '../../animations/gsapConfig';
-import { useWebsiteData } from '../../hooks/useWebsiteData';
-import { FooterContent } from '../../types';
+import React, { useEffect, useRef } from "react";
+import { animate, stagger } from "animejs";
+import { ArrowUp, Asterisk } from "lucide-react";
+import { MagneticButton } from "../MagneticButton/MagneticButton";
+import { gsap } from "../../animations/gsapConfig";
+import { useWebsiteData } from "../../hooks/useWebsiteData";
+import { FooterContent } from "../../types";
 
 interface FooterProps {
   content?: FooterContent;
@@ -20,19 +20,19 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
   const copyStripRef = useRef<HTMLDivElement>(null);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleBrandHover = () => {
     if (!brandRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const chars = brandRef.current.querySelectorAll('.footer-brand-char');
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const chars = brandRef.current.querySelectorAll(".footer-brand-char");
     if (chars.length === 0) return;
     animate(chars, {
       translateY: [0, -10, 0],
       duration: 520,
       delay: stagger(22),
-      ease: 'outCubic',
+      ease: "outCubic",
     });
   };
 
@@ -40,18 +40,20 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
     .filter((item) => item.visible !== false)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     .map((item) => {
-      const rawLink = (item.url || item.href || '').trim();
-      const isUnsafe = rawLink.toLowerCase().startsWith('javascript:') || rawLink.toLowerCase().startsWith('data:');
+      const rawLink = (item.url || item.href || "").trim();
+      const isUnsafe =
+        rawLink.toLowerCase().startsWith("javascript:") ||
+        rawLink.toLowerCase().startsWith("data:");
       return {
         ...item,
-        safeHref: isUnsafe ? '#' : rawLink,
+        safeHref: isUnsafe ? "#" : rawLink,
       };
     });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       // 1. Staggered reveal for 4 editorial columns
-      const cols = gridRef.current?.querySelectorAll('.footer-col');
+      const cols = gridRef.current?.querySelectorAll(".footer-col");
       if (cols && cols.length > 0) {
         gsap.fromTo(
           cols,
@@ -61,18 +63,18 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             y: 0,
             duration: 0.9,
             stagger: 0.1,
-            ease: 'power3.out',
+            ease: "power3.out",
             scrollTrigger: {
               trigger: gridRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
+              start: "top 85%",
+              toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       }
 
       // 2. Line reveal for the massive brand name
-      const brandInner = brandRef.current?.querySelector('.footer-brand-inner');
+      const brandInner = brandRef.current?.querySelector(".footer-brand-inner");
       if (brandInner) {
         gsap.fromTo(
           brandInner,
@@ -81,13 +83,13 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             yPercent: 0,
             opacity: 1,
             duration: 1.2,
-            ease: 'power4.out',
+            ease: "power4.out",
             scrollTrigger: {
               trigger: brandRef.current,
-              start: 'top 90%',
-              toggleActions: 'play none none reverse',
+              start: "top 90%",
+              toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       }
 
@@ -100,13 +102,13 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             opacity: 1,
             y: 0,
             duration: 0.8,
-            ease: 'power3.out',
+            ease: "power3.out",
             scrollTrigger: {
               trigger: copyStripRef.current,
-              start: 'top 95%',
-              toggleActions: 'play none none reverse',
+              start: "top 95%",
+              toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       }
     }, footerRef);
@@ -114,30 +116,32 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
     return () => ctx.revert();
   }, []);
 
-  const location = content.location || 'SURAT, GUJARAT, INDIA';
-  const workingGlobally = content.workingGlobally || 'WORKING GLOBALLY';
-  const coordinates = content.coordinates || '+91 8866 90 2600 · UTC +05:30';
-  const email = content.email || 'darshilbhuva4322@gmail.com';
-  const responseWindow = content.responseWindow || 'Response within 24 hours';
-  const brandText = content.brandText || 'DARSHIL S. BHUVA';
-  const copyright = content.copyright || '© 2026 DARSHIL S. BHUVA';
-  const subCopyright = content.subCopyright || 'UI/UX DESIGNER / WEB DESIGNER';
-  const editionMeta = content.editionMeta || 'PORTFOLIO VOL. 04';
+  const location = content.location || "SURAT, GUJARAT, INDIA";
+  const workingGlobally = content.workingGlobally || "WORKING GLOBALLY";
+  const coordinates = content.coordinates || "+91 8866 90 2600 · UTC +05:30";
+  const email = content.email || "darshilbhuva4322@gmail.com";
+  const responseWindow = content.responseWindow || "Response within 24 hours";
+  const brandText = content.brandText || "DARSHIL S. BHUVA";
+  const copyright = content.copyright || "© 2026 DARSHIL S. BHUVA";
+  const subCopyright = content.subCopyright || "UI/UX DESIGNER / WEB DESIGNER";
+  const editionMeta = content.editionMeta || "PORTFOLIO VOL. 04";
 
   return (
     <footer
       ref={footerRef}
-      className="relative w-full bg-background text-foreground border-t border-border pt-20 sm:pt-28 pb-12 select-none overflow-hidden"
+      className="relative w-full bg-background text-foreground border-t border-border pt-14 sm:pt-16 pb-10 select-none overflow-hidden"
     >
-      <div className="page-container flex flex-col justify-between min-h-[70vh]">
+      <div className="page-container flex flex-col justify-between">
         {/* Top Tier: Desktop 4-Column Editorial Grid */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-20 border-b border-border"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-border"
         >
           {/* Col 1: Location */}
           <div className="footer-col space-y-4">
-            <span className="font-mono text-meta text-muted block">[01 // LOCATION]</span>
+            <span className="font-mono text-meta text-muted block">
+              [01 // LOCATION]
+            </span>
             <div className="font-mono text-sm uppercase text-foreground leading-relaxed">
               <p className="font-semibold">{location}</p>
               <p className="text-muted">{workingGlobally}</p>
@@ -149,7 +153,9 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
 
           {/* Col 2: Social Links with Animated Underline */}
           <div className="footer-col space-y-4">
-            <span className="font-mono text-meta text-muted block">[02 // SOCIAL]</span>
+            <span className="font-mono text-meta text-muted block">
+              [02 // SOCIAL]
+            </span>
             <ul className="space-y-2">
               {socialList.map((item) => (
                 <li key={item.id || item.label}>
@@ -170,7 +176,9 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
 
           {/* Col 3: Contact */}
           <div className="footer-col space-y-4">
-            <span className="font-mono text-meta text-muted block">[03 // CONTACT]</span>
+            <span className="font-mono text-meta text-muted block">
+              [03 // CONTACT]
+            </span>
             <div className="space-y-2">
               <a
                 href={`mailto:${email}`}
@@ -211,22 +219,22 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
         </div>
 
         {/* Bottom Tier: Massive Editorial Brand Name & Rights */}
-        <div className="pt-16 sm:pt-24 space-y-8">
+        <div className="pt-10 sm:pt-14 space-y-6">
           {/* Large Brand Name near Bottom with Line Reveal & Anime.js Hover Wave */}
           <div className="w-full overflow-hidden">
             <h2
               ref={brandRef}
               onMouseEnter={handleBrandHover}
-              className="font-sans text-[clamp(2.75rem,10.5vw,11.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.85] text-left select-none cursor-default"
+              className="font-sans text-[clamp(2.75rem,10.5vw,11rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.85] text-left select-none cursor-default"
             >
               <span className="block overflow-hidden py-1">
                 <span className="footer-brand-inner inline-block will-change-transform">
-                  {brandText.split('').map((char, idx) => (
+                  {brandText.split("").map((char, idx) => (
                     <span
                       key={`${char}-${idx}`}
                       className="footer-brand-char inline-block will-change-transform"
                     >
-                      {char === ' ' ? '\u00A0' : char}
+                      {char === " " ? "\u00A0" : char}
                     </span>
                   ))}
                 </span>
@@ -250,4 +258,3 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
 };
 
 export default Footer;
-

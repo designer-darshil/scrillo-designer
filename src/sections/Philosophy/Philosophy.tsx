@@ -6,9 +6,13 @@ import { PhilosophyContent } from '../../types';
 
 interface PhilosophyProps {
   content?: PhilosophyContent;
+  sectionNumber?: string;
 }
 
-export const Philosophy: React.FC<PhilosophyProps> = ({ content: propContent }) => {
+export const Philosophy: React.FC<PhilosophyProps> = ({
+  content: propContent,
+  sectionNumber: propSectionNumber,
+}) => {
   const { data } = useWebsiteData();
   const content = propContent || data.philosophy;
 
@@ -94,7 +98,7 @@ export const Philosophy: React.FC<PhilosophyProps> = ({ content: propContent }) 
     return () => ctx.revert();
   }, []);
 
-  const sectionNumber = content.number || '04';
+  const sectionNumber = propSectionNumber || content.number || '04';
   const sectionLabel = content.label || 'DESIGN PHILOSOPHY';
   
   const rawLines = content.mainStatement ? content.mainStatement.split('\n') : [];
@@ -109,7 +113,7 @@ export const Philosophy: React.FC<PhilosophyProps> = ({ content: propContent }) 
     <section
       ref={containerRef}
       id="philosophy"
-      className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-between py-24 sm:py-36 bg-background text-foreground border-t border-border overflow-hidden select-none"
+      className="relative flex flex-col justify-between py-14 sm:py-20 bg-background text-foreground border-t border-border overflow-hidden select-none"
     >
       {/* Top Metadata Header */}
       <div className="page-container">
@@ -119,7 +123,7 @@ export const Philosophy: React.FC<PhilosophyProps> = ({ content: propContent }) 
       </div>
 
       {/* Main Asymmetrical Large Typographic Statement */}
-      <div className="page-container my-auto py-16 sm:py-24">
+      <div className="page-container my-auto py-8 sm:py-12">
         <h2
           ref={headlineRef}
           className="max-w-7xl font-sans text-display font-bold uppercase tracking-display leading-[0.90] text-foreground will-change-transform"

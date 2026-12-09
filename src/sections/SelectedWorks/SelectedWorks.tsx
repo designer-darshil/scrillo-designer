@@ -2,14 +2,19 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Project } from '../../types';
 import { ProjectRow } from '../../components/ProjectRow/ProjectRow';
 import { ProjectModal } from '../../components/ProjectModal/ProjectModal';
+import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 
 interface SelectedWorksProps {
   projects?: Project[];
+  sectionNumber?: string;
 }
 
-export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProjects }) => {
+export const SelectedWorks: React.FC<SelectedWorksProps> = ({
+  projects: propProjects,
+  sectionNumber = '01',
+}) => {
   const { data } = useWebsiteData();
   const rawProjects = propProjects || data.projects;
   const projects = [...rawProjects]
@@ -155,6 +160,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
     };
 
     const onTick = () => {
+      if (!isHoveringRef.current) return;
       // Smooth position interpolation
       currentX += (targetX - currentX) * 0.14;
       currentY += (targetY - currentY) * 0.14;
@@ -242,7 +248,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
       ref={sectionRef}
       id="works"
       onMouseLeave={handleHoverEnd}
-      className="relative py-28 sm:py-36 bg-background text-foreground overflow-hidden"
+      className="relative py-14 sm:py-20 bg-background text-foreground overflow-hidden"
     >
       {/* Floating Project Image Preview (Desktop Only, Pointer Events None) */}
       <div
@@ -261,11 +267,10 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
       </div>
 
       {/* Section Header */}
-      <div className="page-container mb-16 sm:mb-24">
+      <div className="page-container mb-8 sm:mb-12">
         {/* Small Label */}
-        <div ref={labelRef} className="flex items-center gap-2 mb-6 text-meta text-muted">
-          <span className="w-1.5 h-1.5 bg-foreground inline-block" />
-          <span>(Selected projects)</span>
+        <div ref={labelRef} className="mb-6">
+          <SectionLabel number={sectionNumber} title="SELECTED PROJECTS" />
         </div>
 
         {/* Section Heading: SELECTED WORKS */}

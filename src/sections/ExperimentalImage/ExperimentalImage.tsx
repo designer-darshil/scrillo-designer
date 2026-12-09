@@ -90,7 +90,7 @@ export const ExperimentalImage: React.FC<ExperimentalImageProps> = ({ content: p
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[75vh] md:min-h-[85vh] lg:min-h-[95vh] bg-background border-t border-border overflow-hidden select-none"
+      className="relative w-full min-h-[45vh] md:min-h-[55vh] lg:min-h-[65vh] bg-background border-t border-border overflow-hidden select-none"
     >
       {/* Full-width Cinematic Image Wrapper with Clip-Path Reveal */}
       <div

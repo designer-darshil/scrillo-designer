@@ -129,13 +129,20 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
     const setX = gsap.quickSetter(floatingContainer, 'x', 'px');
     const setY = gsap.quickSetter(floatingContainer, 'y', 'px');
     const setRotation = gsap.quickSetter(floatingContainer, 'rotation', 'deg');
+    const setRotateY = gsap.quickSetter(floatingContainer, 'rotateY', 'deg');
+    const setRotateX = gsap.quickSetter(floatingContainer, 'rotateX', 'deg');
+
+    gsap.set(floatingContainer, { transformPerspective: 1000 });
 
     let targetX = -500;
     let targetY = -500;
     let currentX = -500;
     let currentY = -500;
     let currentRotation = 0;
+    let currentRotateY = 0;
+    let currentRotateX = 0;
     let prevMouseX = 0;
+    let prevMouseY = 0;
 
     const onMouseMove = (e: MouseEvent) => {
       targetX = Math.max(220, Math.min(window.innerWidth - 220, e.clientX));
@@ -179,15 +186,23 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
       currentX += (targetX - currentX) * 0.14;
       currentY += (targetY - currentY) * 0.14;
 
-      // Calculate tilt based on mouse velocity delta
+      // Calculate 3D tilt based on mouse velocity delta
       const deltaX = targetX - prevMouseX;
+      const deltaY = targetY - prevMouseY;
       prevMouseX = targetX;
-      const targetRotation = Math.max(-12, Math.min(12, deltaX * 0.35));
+      prevMouseY = targetY;
+      const targetRotation = Math.max(-10, Math.min(10, deltaX * 0.3));
+      const targetRotateY = Math.max(-18, Math.min(18, deltaX * 0.65));
+      const targetRotateX = Math.max(-14, Math.min(14, -deltaY * 0.55));
       currentRotation += (targetRotation - currentRotation) * 0.1;
+      currentRotateY += (targetRotateY - currentRotateY) * 0.12;
+      currentRotateX += (targetRotateX - currentRotateX) * 0.12;
 
       setX(currentX);
       setY(currentY);
       setRotation(currentRotation);
+      setRotateY(currentRotateY);
+      setRotateX(currentRotateX);
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });

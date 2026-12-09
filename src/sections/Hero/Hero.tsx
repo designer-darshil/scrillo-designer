@@ -1,9 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { gsap } from '../../animations/gsapConfig';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 import { HeroContent } from '../../types';
+
+const HeroScene3D = lazy(() => import('../../components/HeroScene3D/HeroScene3D'));
 
 interface HeroProps {
   content?: HeroContent;
@@ -234,6 +236,11 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       )}
 
+      {/* 3D Interactive WebGL Sculpture (Desktop/Tablet) */}
+      <Suspense fallback={null}>
+        <HeroScene3D className="absolute right-[-4%] lg:right-[2%] top-1/2 -translate-y-1/2 w-[320px] h-[320px] lg:w-[460px] lg:h-[460px] xl:w-[520px] xl:h-[520px] z-[1] opacity-90 hidden md:block" />
+      </Suspense>
+
       {/* Top Subtle Coordinates / Spatial Anchor (Desktop) */}
       <div className="page-container relative z-10 flex items-center justify-between font-mono text-meta text-muted">
         <div ref={labelRef} className="flex items-center gap-2">
@@ -251,7 +258,7 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Main Asymmetrical Content */}
-      <div className="page-container my-auto pt-16 sm:pt-24 pb-8 sm:pb-12">
+      <div className="page-container relative z-10 my-auto pt-16 sm:pt-24 pb-8 sm:pb-12">
         <div className="max-w-6xl">
           {/* Large Headline with Editorial Serif Accent */}
           <h1

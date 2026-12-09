@@ -4,6 +4,7 @@ import { animate, stagger } from 'animejs';
 import { ArrowUpRight } from 'lucide-react';
 import { Service } from '../../types';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
+import { Tilt3D } from '../../components/Tilt3D/Tilt3D';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 import { useReducedMotion } from '../../design-system/hooks/useReducedMotion';
 
@@ -92,21 +93,21 @@ export const Services: React.FC<ServicesProps> = ({
           className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border"
         >
           {services.map((svc) => (
-            <div
-              key={svc.id || svc.svcNumber}
-              role="button"
-              tabIndex={0}
-              onClick={() => navigate('/contact')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  navigate('/contact');
-                }
-              }}
-              data-cursor="cta"
-              data-cursor-text="INQUIRE"
-              className="service-ledger-item group cursor-pointer border-r border-b border-border p-7 sm:p-10 flex flex-col justify-between gap-8 bg-background hover:bg-surface/40 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-[-2px]"
-            >
+            <Tilt3D key={svc.id || svc.svcNumber} maxTilt={4} scale={1.008} className="flex">
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => navigate('/contact')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate('/contact');
+                  }
+                }}
+                data-cursor="cta"
+                data-cursor-text="INQUIRE"
+                className="service-ledger-item group w-full cursor-pointer border-r border-b border-border p-7 sm:p-10 flex flex-col justify-between gap-8 bg-background hover:bg-surface/40 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-[-2px]"
+              >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-muted tracking-widest group-hover:text-brand transition-colors">
@@ -141,7 +142,8 @@ export const Services: React.FC<ServicesProps> = ({
                   </li>
                 ))}
               </ul>
-            </div>
+              </div>
+            </Tilt3D>
           ))}
         </div>
       </div>

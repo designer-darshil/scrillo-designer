@@ -1,5 +1,6 @@
 import React from 'react';
 import { Project } from '../../types';
+import { SafeImage } from '../SafeImage/SafeImage';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ProjectRowProps {
@@ -42,13 +43,13 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
 
       <div className="page-container flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
         {/* Left: Number + Title */}
-        <div className="flex items-baseline gap-4 sm:gap-8 flex-1">
+        <div className="flex items-baseline gap-4 sm:gap-8 flex-1 min-w-0">
           <span className="font-mono text-xs sm:text-sm text-muted/70 group-hover:text-foreground transition-colors shrink-0">
             [{displayNum}]
           </span>
 
-          <div className="space-y-1">
-            <h3 className="text-3xl sm:text-5xl md:text-6xl font-sans font-bold uppercase tracking-tighter text-foreground group-hover:translate-x-3 sm:group-hover:translate-x-4 transition-transform duration-300 ease-out">
+          <div className="space-y-1 min-w-0">
+            <h3 className="text-2xl sm:text-3xl lg:text-5xl font-sans font-bold uppercase tracking-tighter text-foreground group-hover:translate-x-2 sm:group-hover:translate-x-4 transition-transform duration-300 ease-out">
               {project.title}
             </h3>
             {/* Mobile metadata descriptor */}
@@ -58,15 +59,15 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
           </div>
         </div>
 
-        {/* Center: Category / Discipline (Desktop) */}
-        <div className="hidden md:block min-w-[200px] text-left">
+        {/* Center: Category / Discipline (Desktop & Tablet) */}
+        <div className="hidden md:block md:min-w-[140px] lg:min-w-[200px] text-left shrink-0">
           <span className="font-mono text-xs sm:text-sm text-muted uppercase tracking-meta group-hover:text-foreground/90 transition-colors">
             {project.category}
           </span>
         </div>
 
         {/* Right: Year + Arrow Icon */}
-        <div className="hidden md:flex items-center justify-end gap-8 min-w-[140px]">
+        <div className="hidden md:flex items-center justify-end gap-4 lg:gap-8 md:min-w-[110px] lg:min-w-[140px] shrink-0">
           <span className="font-mono text-xs sm:text-sm text-muted group-hover:text-foreground transition-colors">
             {project.year}
           </span>
@@ -76,17 +77,15 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
         </div>
 
         {/* Mobile Inline Thumbnail: Visible on mobile devices, hidden on desktop */}
-        {displayImage && (
-          <div className="md:hidden mt-4 overflow-hidden border border-border">
-            <img
-              src={displayImage}
-              alt={`Preview of ${project.title} — ${project.category}`}
-              loading="lazy"
-              decoding="async"
-              className="w-full aspect-video object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
-            />
-          </div>
-        )}
+        <div className="md:hidden mt-4 overflow-hidden border border-border">
+          <SafeImage
+            src={displayImage}
+            alt={`Preview of ${project.title} — ${project.category}`}
+            loading="lazy"
+            decoding="async"
+            className="w-full aspect-video object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+          />
+        </div>
       </div>
     </article>
   );

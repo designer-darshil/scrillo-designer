@@ -225,10 +225,10 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
 
-            {/* RIGHT: Navigation, Contact Button & Theme Toggle (Desktop) */}
-            <div className="hidden md:flex items-center gap-6 lg:gap-8 pointer-events-auto">
+            {/* RIGHT: Navigation, Contact Button & Theme Toggle (Desktop & Tablet) */}
+            <div className="hidden md:flex items-center md:gap-4 lg:gap-7 pointer-events-auto">
               {showNavigation && (
-                <nav className="flex items-center gap-6 lg:gap-8">
+                <nav className="flex items-center md:gap-4 lg:gap-7">
                   {navigationItems.map((item) => {
                     const isActive = activeItem === item.id;
                     return (
@@ -372,19 +372,31 @@ export const Header: React.FC<HeaderProps> = ({
                 );
               })}
 
-              {/* Mobile Theme Toggle Item */}
-              {showThemeToggle && (
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{
-                    delay: 0.08 * navigationItems.length,
-                    duration: 0.4,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="pt-2"
+              {/* Mobile Resume & Theme Toggle Items */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{
+                  delay: 0.08 * navigationItems.length,
+                  duration: 0.4,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="pt-2 space-y-2"
+              >
+                <a
+                  href="/Darshil_Bhuva_Resume.pdf"
+                  download="Darshil_Bhuva_Resume.pdf"
+                  className="flex items-center justify-between py-3 border-b border-border font-mono text-xs uppercase tracking-widest text-foreground"
                 >
+                  <span className="text-muted">[RESUME]</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Download className="w-3.5 h-3.5" />
+                    <span>DOWNLOAD CV</span>
+                  </span>
+                </a>
+
+                {showThemeToggle && (
                   <div className="flex items-center justify-between py-3 border-b border-border">
                     <span className="font-mono text-xs text-muted">[APPEARANCE]</span>
                     <button
@@ -398,8 +410,8 @@ export const Header: React.FC<HeaderProps> = ({
                       <span className={theme === 'light' ? 'font-bold underline underline-offset-4' : 'text-muted'}>LIGHT</span>
                     </button>
                   </div>
-                </motion.div>
-              )}
+                )}
+              </motion.div>
             </div>
 
             {/* Mobile Menu Footer Information */}
@@ -410,15 +422,15 @@ export const Header: React.FC<HeaderProps> = ({
               transition={{ delay: 0.25, duration: 0.35 }}
               className="relative z-10 border-t border-border pt-6 space-y-4"
             >
-              <div className="flex items-center justify-between text-meta text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-meta text-muted">
                 <span>{roleText}</span>
                 <span className="text-foreground">{availability}</span>
               </div>
 
-              <div className="flex items-center justify-between text-meta">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-meta">
                 <a
                   href={`mailto:${email}`}
-                  className="text-foreground underline underline-offset-4"
+                  className="text-foreground underline underline-offset-4 break-all"
                 >
                   {email}
                 </a>

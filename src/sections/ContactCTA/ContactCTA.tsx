@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
-import { ContactModal } from '../../components/ContactModal/ContactModal';
 import { ArrowRight } from 'lucide-react';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
@@ -16,6 +16,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
   content: propContent,
   sectionNumber: propSectionNumber,
 }) => {
+  const navigate = useNavigate();
   const { data } = useWebsiteData();
   const content = propContent || data.contact;
 
@@ -28,7 +29,6 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
   const ctaBtnRef = useRef<HTMLDivElement>(null);
   const bgGridRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
-  const [isContactOpen, setIsContactOpen] = useState(false);
 
   const email = content.email || 'darshilbhuva4322@gmail.com';
 
@@ -196,7 +196,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
                   if (ctaLink && !ctaLink.startsWith('mailto:') && !ctaLink.startsWith('#')) {
                     window.open(ctaLink, '_blank', 'noopener,noreferrer');
                   } else {
-                    setIsContactOpen(true);
+                    navigate('/contact');
                   }
                 }}
                 data-cursor="cta"
@@ -232,12 +232,6 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({
           </a>
         </div>
       </div>
-      {/* Direct Inquiry Modal */}
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        recipientEmail={email}
-      />
     </section>
   );
 };

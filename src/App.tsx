@@ -1,10 +1,20 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './admin/hooks/useAuth';
 import { WebsiteDataProvider } from './context/WebsiteDataContext';
 import { ToastProvider } from './design-system';
 import { PortfolioHome } from './pages/PortfolioHome';
 import { ProtectedRoute } from './admin/components/ProtectedRoute';
+
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const AdminLayout = lazy(() =>
   import('./admin/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout }))
@@ -73,6 +83,8 @@ export const App: React.FC = () => {
               <Routes>
               {/* Public Portfolio Route (Exact Unchanged Experience) */}
               <Route path="/" element={<PortfolioHome />} />
+              <Route path="/work/:slug" element={<ProjectDetailPage />} />
+              <Route path="/contact" element={<ContactPage />} />
 
               {/* Admin Login Route */}
               <Route path="/admin/login" element={<AdminLogin />} />
@@ -116,8 +128,8 @@ export const App: React.FC = () => {
                 />
               </Route>
 
-              {/* Fallback to Public Home */}
-              <Route path="*" element={<Navigate to="/" replace />} />
+              {/* Custom 404 Page */}
+              <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </BrowserRouter>

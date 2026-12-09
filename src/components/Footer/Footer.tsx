@@ -183,7 +183,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
               <a
                 href={`mailto:${email}`}
                 data-cursor="link"
-                className="group relative inline-block font-mono text-sm uppercase text-foreground hover:opacity-80 transition-opacity"
+                className="group relative inline-block font-mono text-xs sm:text-sm uppercase text-foreground hover:opacity-80 transition-opacity break-all"
               >
                 <span>{email}</span>
                 <span className="absolute left-0 bottom-0 w-full h-px bg-foreground scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out" />
@@ -225,7 +225,7 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
             <h2
               ref={brandRef}
               onMouseEnter={handleBrandHover}
-              className="font-sans text-[clamp(2.75rem,10.5vw,11rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.85] text-left select-none cursor-default"
+              className="font-sans text-[clamp(1.85rem,9vw,10rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.88] text-left select-none cursor-default"
             >
               <span className="block overflow-hidden py-1">
                 <span className="footer-brand-inner inline-block will-change-transform">

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Copy, Mail, Moon, Search, Sun } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
@@ -30,6 +31,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
   const { success, info } = useToast();
 
@@ -81,7 +83,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           if (onOpenContact) {
             onOpenContact();
           } else {
-            scrollTo('contact');
+            navigate('/contact');
           }
         },
         icon: <Mail className="w-3.5 h-3.5" />,

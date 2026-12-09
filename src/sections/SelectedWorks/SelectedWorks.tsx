@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Project } from '../../types';
 import { ProjectRow } from '../../components/ProjectRow/ProjectRow';
-import { ProjectModal } from '../../components/ProjectModal/ProjectModal';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
@@ -15,6 +15,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
   projects: propProjects,
   sectionNumber = '01',
 }) => {
+  const navigate = useNavigate();
   const { data } = useWebsiteData();
   const rawProjects = propProjects || data.projects;
   const projects = [...rawProjects]
@@ -31,7 +32,6 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
   const previewImageRef = useRef<HTMLImageElement>(null);
 
   const [, setActiveProject] = useState<Project | null>(null);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const isHoveringRef = useRef(false);
   const lastPointerRef = useRef({ x: -500, y: -500 });
 
@@ -259,8 +259,13 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
         <div className="w-[380px] lg:w-[420px] aspect-[16/10] overflow-hidden border border-border/80 bg-surface shadow-2xl">
           <img
             ref={previewImageRef}
-            src={initialImage}
+            src={initialImage || '/images/fallback-specimen.svg'}
             alt="Project Preview"
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith('/images/fallback-specimen.svg')) {
+                e.currentTarget.src = '/images/fallback-specimen.svg';
+              }
+            }}
             className="w-full h-full object-cover filter grayscale contrast-125"
           />
         </div>
@@ -306,38 +311,14 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({
             onHoverEnd={handleHoverEnd}
             onSelect={(proj) => {
               handleHoverEnd();
-              setSelectedProject(proj);
+              navigate(`/work/${proj.slug || proj.id}`);
             }}
           />
         ))}
       </div>
 
-      {/* Case Study Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onPrev={
-          projects.length > 1 && selectedProject
-            ? () => {
-                const idx = projects.findIndex((p) => p.id === selectedProject.id);
-                const prevIdx = (idx - 1 + projects.length) % projects.length;
-                setSelectedProject(projects[prevIdx]);
-              }
-            : undefined
-        }
-        onNext={
-          projects.length > 1 && selectedProject
-            ? () => {
-                const idx = projects.findIndex((p) => p.id === selectedProject.id);
-                const nextIdx = (idx + 1) % projects.length;
-                setSelectedProject(projects[nextIdx]);
-              }
-            : undefined
-        }
-      />
-
       {/* Section Bottom Meta */}
-      <div className="page-container pt-8 flex items-center justify-between text-meta text-muted">
+      <div className="page-container pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-meta text-muted">
         <span>ARCHIVE COUNT: {String(projects.length).padStart(2, '0')} REPOSITORIES</span>
         <span>ALL RIGHTS & ARTIFACTS RESERVED</span>
       </div>

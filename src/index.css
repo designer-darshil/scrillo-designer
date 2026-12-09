@@ -110,139 +110,34 @@
 }
 
 @layer components {
-  /* CONTAINER & PADDING SYSTEM:
-     Desktop: 5vw horizontal padding
-     Mobile: 20px horizontal padding
-  */
-  .page-container,
-  .editorial-container {
+  .page-container {
     width: 100%;
+    max-width: var(--container-max-width);
     margin-left: auto;
     margin-right: auto;
     padding-left: var(--page-padding-mobile);
     padding-right: var(--page-padding-mobile);
   }
 
+  @media (min-width: 640px) {
+    .page-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
   @media (min-width: 1024px) {
-    .page-container,
-    .editorial-container {
+    .page-container {
       padding-left: var(--page-padding-desktop);
       padding-right: var(--page-padding-desktop);
     }
   }
 
-  /* GRID ARCHITECTURE:
-     Desktop (1024px+): 12 columns, 24px gutters
-     Tablet (768px-1023px): 8 columns, 24px gutters
-     Mobile (<768px): 4 columns, 24px gutters
-  */
-  .editorial-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--grid-gutter);
-  }
-
-  @media (min-width: 768px) {
-    .editorial-grid {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: var(--grid-gutter);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .editorial-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--grid-gutter);
-    }
-  }
-
-  /* TYPOGRAPHY UTILITY CLASSES */
-
-  /* Display: clamp(3.5rem, 8vw, 9rem) */
-  .text-display {
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-display-xl);
-    line-height: var(--line-height-display-xl);
-    letter-spacing: var(--letter-spacing-display);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    color: var(--color-text-primary);
-    word-break: break-word;
-  }
-
-  /* Section Headings: clamp(2.5rem, 6.5vw, 7rem) */
-  .text-heading-section {
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-display-lg);
-    line-height: var(--line-height-display-lg);
-    letter-spacing: var(--letter-spacing-heading);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    color: var(--color-text-primary);
-    word-break: break-word;
-  }
-
-  /* Project Headings: clamp(1.75rem, 4.5vw, 5rem) */
-  .text-heading-project {
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-display-md);
-    line-height: var(--line-height-display-md);
-    letter-spacing: var(--letter-spacing-subheading);
-    font-weight: var(--font-weight-semibold);
-    text-transform: uppercase;
-    color: var(--color-text-primary);
-    word-break: break-word;
-  }
-
-  /* Body text: 18-24px */
-  .text-body-editorial {
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-body-editorial);
-    line-height: var(--line-height-body-editorial);
-    letter-spacing: -0.015em;
-    font-weight: var(--font-weight-regular);
-    color: var(--color-text-tertiary);
-  }
-
-  /* Metadata text: 11-14px */
-  .text-metadata,
   .text-meta {
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-metadata);
-    line-height: var(--line-height-metadata);
-    letter-spacing: var(--letter-spacing-meta-wide);
-    font-weight: var(--font-weight-regular);
-    text-transform: uppercase;
-    color: var(--color-text-tertiary);
+    @apply font-mono text-metadata uppercase text-muted;
   }
 
-  /* Section Label Component Style */
   .section-label-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border-default);
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-metadata);
-    letter-spacing: var(--letter-spacing-meta-wide);
-    text-transform: uppercase;
-    color: var(--color-text-tertiary);
-  }
-
-  /* Editorial Borders and Dividers */
-  .border-editorial {
-    border-color: var(--color-border-default);
-  }
-
-  .divider-editorial {
-    border-top: 1px solid var(--color-border-default);
-  }
-
-  .surface-card {
-    background-color: var(--color-background-secondary);
-    border: 1px solid var(--color-border-default);
+    @apply flex items-center justify-between w-full py-4 border-b border-border font-mono text-metadata uppercase text-muted;
   }
 }

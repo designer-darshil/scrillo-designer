@@ -21,17 +21,17 @@
   --letter-spacing-meta: 0.08em;
   --letter-spacing-meta-wide: 0.14em;
 
-  /* Public Editorial Display Scale (Fluid) */
-  --font-size-display-xl: clamp(3.5rem, 8vw, 9rem);
-  --line-height-display-xl: 0.88;
+  /* Public Editorial Display Scale (Fluid across 320px -> 1440px+) */
+  --font-size-display-xl: clamp(2.25rem, 7.5vw, 8.5rem);
+  --line-height-display-xl: 0.90;
 
-  --font-size-display-lg: clamp(2.5rem, 6.5vw, 7rem);
-  --line-height-display-lg: 0.90;
+  --font-size-display-lg: clamp(2rem, 6vw, 6.5rem);
+  --line-height-display-lg: 0.92;
 
-  --font-size-display-md: clamp(1.75rem, 4.5vw, 5rem);
-  --line-height-display-md: 0.92;
+  --font-size-display-md: clamp(1.5rem, 4.2vw, 4.5rem);
+  --line-height-display-md: 0.94;
 
-  --font-size-body-editorial: clamp(1.125rem, 1.25vw, 1.5rem);
+  --font-size-body-editorial: clamp(1rem, 1.25vw, 1.375rem);
   --line-height-body-editorial: 1.55;
 
   --font-size-metadata: clamp(0.6875rem, 0.8vw, 0.875rem);

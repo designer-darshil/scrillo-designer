@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from '../../animations/gsapConfig';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
+import { SafeImage } from '../../components/SafeImage/SafeImage';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 import { AboutContent } from '../../types';
 
@@ -105,7 +106,7 @@ export const Statement: React.FC<StatementProps> = ({
           {/* Profile Image Column */}
           <div className="lg:col-span-4 xl:col-span-4">
             <div className="relative group overflow-hidden border border-border bg-surface aspect-[4/5] max-w-sm sm:max-w-md mx-auto lg:mx-0 shadow-lg">
-              <img
+              <SafeImage
                 src={profile.profileImage || '/images/darshil-profile.jpg'}
                 alt={profile.name || 'Darshil S. Bhuva'}
                 className="w-full h-full object-cover filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"

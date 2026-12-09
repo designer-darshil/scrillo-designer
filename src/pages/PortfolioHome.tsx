@@ -14,6 +14,8 @@ import { ContactCTA } from '../sections/ContactCTA/ContactCTA';
 import { Footer } from '../components/Footer/Footer';
 import { CustomCursor } from '../components/CustomCursor/CustomCursor';
 import { Preloader, usePreloader } from '../components/Preloader';
+import { ScrollProgress } from '../components/ScrollProgress/ScrollProgress';
+import { CommandPalette } from '../components/CommandPalette/CommandPalette';
 import { AdminPreviewBanner } from '../components/AdminPreviewBanner/AdminPreviewBanner';
 import { PublishReviewModal } from '../admin/components/PublishReviewModal';
 import { useWebsiteData } from '../hooks/useWebsiteData';
@@ -229,6 +231,31 @@ export const PortfolioHome: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, [sectionOrderKey]);
 
+  // Live Scroll-Spy: sync activeSection in Header as user scrolls
+  useEffect(() => {
+    const sectionIds = ['home', 'works', 'about', 'experience', 'skills', 'philosophy', 'services', 'contact'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: [0, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [sectionOrderKey]);
+
   const handleExitPreview = () => {
     searchParams.delete('preview');
     setSearchParams(searchParams);
@@ -262,6 +289,12 @@ export const PortfolioHome: React.FC = () => {
       >
         Skip to main content
       </a>
+
+      {/* Architectural Scroll Progress Bar */}
+      <ScrollProgress enabled={animations?.animationsEnabled !== false} />
+
+      {/* Minimalist Command Palette (Cmd+K / Ctrl+K) */}
+      <CommandPalette email={activeData.contact?.email || activeData.footer?.email} />
 
       {/* Reusable High-Performance Desktop Custom Cursor (active after preloader completes) */}
       {isCursorEnabled && isPreloaderComplete && <CustomCursor />}

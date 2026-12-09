@@ -1,27 +1,62 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './admin/hooks/useAuth';
 import { WebsiteDataProvider } from './context/WebsiteDataContext';
 import { ToastProvider } from './design-system';
 import { PortfolioHome } from './pages/PortfolioHome';
-import { AdminLayout } from './admin/layouts/AdminLayout';
 import { ProtectedRoute } from './admin/components/ProtectedRoute';
-import { AdminLogin } from './admin/pages/AdminLogin';
-import { AdminDashboard } from './admin/pages/AdminDashboard';
-import { ContentManager } from './admin/pages/ContentManager';
-import { HeaderManager } from './admin/pages/HeaderManager';
-import { SectionsManager } from './admin/pages/SectionsManager';
-import { FooterContactManager } from './admin/pages/FooterContactManager';
-import { ProjectsManager } from './admin/pages/ProjectsManager';
-import { ProjectEditor } from './admin/pages/ProjectEditor';
-import { SkillsManager } from './admin/pages/SkillsManager';
-import { ServicesManager } from './admin/pages/ServicesManager';
-import { MediaManager } from './admin/pages/MediaManager';
-import { CategoriesManager } from './admin/pages/CategoriesManager';
-import { SettingsManager } from './admin/pages/SettingsManager';
-import { ProfileOverview } from './admin/pages/ProfileOverview';
-import { DesignSystemDocs } from './admin/pages/DesignSystemDocs';
-import { AccessDenied } from './admin/pages/AccessDenied';
+
+const AdminLayout = lazy(() =>
+  import('./admin/layouts/AdminLayout').then((m) => ({ default: m.AdminLayout }))
+);
+const AdminLogin = lazy(() =>
+  import('./admin/pages/AdminLogin').then((m) => ({ default: m.AdminLogin }))
+);
+const AdminDashboard = lazy(() =>
+  import('./admin/pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const ContentManager = lazy(() =>
+  import('./admin/pages/ContentManager').then((m) => ({ default: m.ContentManager }))
+);
+const HeaderManager = lazy(() =>
+  import('./admin/pages/HeaderManager').then((m) => ({ default: m.HeaderManager }))
+);
+const SectionsManager = lazy(() =>
+  import('./admin/pages/SectionsManager').then((m) => ({ default: m.SectionsManager }))
+);
+const FooterContactManager = lazy(() =>
+  import('./admin/pages/FooterContactManager').then((m) => ({ default: m.FooterContactManager }))
+);
+const ProjectsManager = lazy(() =>
+  import('./admin/pages/ProjectsManager').then((m) => ({ default: m.ProjectsManager }))
+);
+const ProjectEditor = lazy(() =>
+  import('./admin/pages/ProjectEditor').then((m) => ({ default: m.ProjectEditor }))
+);
+const SkillsManager = lazy(() =>
+  import('./admin/pages/SkillsManager').then((m) => ({ default: m.SkillsManager }))
+);
+const ServicesManager = lazy(() =>
+  import('./admin/pages/ServicesManager').then((m) => ({ default: m.ServicesManager }))
+);
+const MediaManager = lazy(() =>
+  import('./admin/pages/MediaManager').then((m) => ({ default: m.MediaManager }))
+);
+const CategoriesManager = lazy(() =>
+  import('./admin/pages/CategoriesManager').then((m) => ({ default: m.CategoriesManager }))
+);
+const SettingsManager = lazy(() =>
+  import('./admin/pages/SettingsManager').then((m) => ({ default: m.SettingsManager }))
+);
+const ProfileOverview = lazy(() =>
+  import('./admin/pages/ProfileOverview').then((m) => ({ default: m.ProfileOverview }))
+);
+const DesignSystemDocs = lazy(() =>
+  import('./admin/pages/DesignSystemDocs').then((m) => ({ default: m.DesignSystemDocs }))
+);
+const AccessDenied = lazy(() =>
+  import('./admin/pages/AccessDenied').then((m) => ({ default: m.AccessDenied }))
+);
 
 export const App: React.FC = () => {
   return (
@@ -29,7 +64,8 @@ export const App: React.FC = () => {
       <WebsiteDataProvider>
         <ToastProvider>
           <BrowserRouter>
-            <Routes>
+            <Suspense fallback={<div className="min-h-screen bg-background" />}>
+              <Routes>
               {/* Public Portfolio Route (Exact Unchanged Experience) */}
               <Route path="/" element={<PortfolioHome />} />
 
@@ -77,7 +113,8 @@ export const App: React.FC = () => {
 
               {/* Fallback to Public Home */}
               <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+              </Routes>
+            </Suspense>
           </BrowserRouter>
         </ToastProvider>
       </WebsiteDataProvider>

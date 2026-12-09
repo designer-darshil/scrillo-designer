@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { animate } from 'animejs';
 import { gsap } from '../../animations/gsapConfig';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
@@ -27,6 +28,7 @@ export const Hero: React.FC<HeroProps> = ({
   const metaRef = useRef<HTMLDivElement>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const statusDotRef = useRef<HTMLSpanElement>(null);
 
   // GSAP Page Load Timeline & Line Reveals (Synchronized with Preloader)
   useEffect(() => {
@@ -103,6 +105,25 @@ export const Hero: React.FC<HeroProps> = ({
 
     return () => ctx.revert();
   }, [isPreloaderActive]);
+
+  // Anime.js ambient pulse on eyebrow status indicator
+  useEffect(() => {
+    if (isPreloaderActive || !statusDotRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (data.settings?.animations?.animationsEnabled === false) return;
+
+    const anim = animate(statusDotRef.current, {
+      scale: [1, 1.5, 1],
+      opacity: [1, 0.45, 1],
+      duration: 2200,
+      loop: true,
+      ease: 'inOutSine',
+    });
+
+    return () => {
+      anim.pause();
+    };
+  }, [isPreloaderActive, data.settings?.animations?.animationsEnabled]);
 
   // Desktop subtle mouse parallax
   useEffect(() => {
@@ -194,7 +215,7 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Top Subtle Coordinates / Spatial Anchor (Desktop) */}
       <div className="page-container relative z-10 flex items-center justify-between font-mono text-meta text-muted">
         <div ref={labelRef} className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-foreground inline-block" />
+          <span ref={statusDotRef} className="w-1.5 h-1.5 bg-foreground inline-block" />
           <span className="text-foreground/90 font-medium uppercase tracking-widest">{eyebrow}</span>
         </div>
 
@@ -245,7 +266,7 @@ export const Hero: React.FC<HeroProps> = ({
                   data-cursor-text="OPEN →"
                   onMouseEnter={() => onHoverStateChange?.(true, 'link')}
                   onMouseLeave={() => onHoverStateChange?.(false)}
-                  className="group w-full sm:w-auto min-h-[48px] flex items-center justify-between sm:justify-center gap-4 px-6 sm:px-8 py-4 sm:py-5 bg-foreground text-background font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:opacity-90 transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
+                  className="group w-full sm:w-auto min-h-12 flex items-center justify-between sm:justify-center gap-4 px-6 sm:px-8 py-4 sm:py-5 bg-foreground text-background font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest hover:opacity-90 transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
                 >
                   <span>{content.ctaText}</span>
                   <div className="w-5 h-5 flex items-center justify-center bg-background text-foreground group-hover:rotate-45 transition-transform duration-300">

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Project } from '../../types';
 import { ProjectRow } from '../../components/ProjectRow/ProjectRow';
+import { ProjectModal } from '../../components/ProjectModal/ProjectModal';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
 
@@ -25,6 +26,9 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
   const previewImageRef = useRef<HTMLImageElement>(null);
 
   const [, setActiveProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const isHoveringRef = useRef(false);
+  const lastPointerRef = useRef({ x: -500, y: -500 });
 
   // ScrollTrigger reveals for section heading and project rows
   useEffect(() => {
@@ -117,6 +121,37 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
     const onMouseMove = (e: MouseEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+
+      // Safety check: if preview is visible but cursor is outside rows container, hide it
+      if (isHoveringRef.current && rowsContainerRef.current) {
+        const rect = rowsContainerRef.current.getBoundingClientRect();
+        if (
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom ||
+          e.clientX < rect.left ||
+          e.clientX > rect.right
+        ) {
+          handleHoverEnd();
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!isHoveringRef.current || !rowsContainerRef.current) return;
+      const rect = rowsContainerRef.current.getBoundingClientRect();
+      const { x, y } = lastPointerRef.current;
+      // Hide immediately if section/rows scrolled past the stationary pointer or out of viewport
+      if (
+        rect.bottom <= 0 ||
+        rect.top >= window.innerHeight ||
+        y < rect.top ||
+        y > rect.bottom ||
+        x < rect.left ||
+        x > rect.right
+      ) {
+        handleHoverEnd();
+      }
     };
 
     const onTick = () => {
@@ -136,16 +171,24 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseleave', handleHoverEnd);
     gsap.ticker.add(onTick);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseleave', handleHoverEnd);
       gsap.ticker.remove(onTick);
     };
   }, []);
 
   // Handle row hover start on desktop
-  const handleHoverStart = (project: Project) => {
+  const handleHoverStart = (project: Project, e?: React.MouseEvent) => {
+    isHoveringRef.current = true;
+    if (e) {
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    }
     setActiveProject(project);
 
     const floatingContainer = floatingPreviewRef.current;
@@ -162,6 +205,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
           opacity: 1,
           duration: 0.35,
           ease: 'power3.out',
+          overwrite: 'auto',
         }
       );
     }
@@ -169,14 +213,22 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
 
   // Handle row hover end
   const handleHoverEnd = () => {
+    if (!isHoveringRef.current) return;
+    isHoveringRef.current = false;
     const floatingContainer = floatingPreviewRef.current;
     if (floatingContainer) {
+      gsap.killTweensOf(floatingContainer);
       gsap.to(floatingContainer, {
         scale: 0.88,
         opacity: 0,
-        duration: 0.25,
+        duration: 0.22,
         ease: 'power2.inOut',
-        onComplete: () => setActiveProject(null),
+        overwrite: 'auto',
+        onComplete: () => {
+          if (!isHoveringRef.current) {
+            setActiveProject(null);
+          }
+        },
       });
     } else {
       setActiveProject(null);
@@ -189,6 +241,7 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
     <section
       ref={sectionRef}
       id="works"
+      onMouseLeave={handleHoverEnd}
       className="relative py-28 sm:py-36 bg-background text-foreground overflow-hidden"
     >
       {/* Floating Project Image Preview (Desktop Only, Pointer Events None) */}
@@ -234,7 +287,11 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
       </div>
 
       {/* Project Rows Listing Container (NO CARD UI) */}
-      <div ref={rowsContainerRef} className="w-full border-b border-border">
+      <div
+        ref={rowsContainerRef}
+        onMouseLeave={handleHoverEnd}
+        className="w-full border-b border-border"
+      >
         {projects.map((project, index) => (
           <ProjectRow
             key={project.id}
@@ -242,9 +299,37 @@ export const SelectedWorks: React.FC<SelectedWorksProps> = ({ projects: propProj
             index={index}
             onHoverStart={handleHoverStart}
             onHoverEnd={handleHoverEnd}
+            onSelect={(proj) => {
+              handleHoverEnd();
+              setSelectedProject(proj);
+            }}
           />
         ))}
       </div>
+
+      {/* Case Study Modal */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onPrev={
+          projects.length > 1 && selectedProject
+            ? () => {
+                const idx = projects.findIndex((p) => p.id === selectedProject.id);
+                const prevIdx = (idx - 1 + projects.length) % projects.length;
+                setSelectedProject(projects[prevIdx]);
+              }
+            : undefined
+        }
+        onNext={
+          projects.length > 1 && selectedProject
+            ? () => {
+                const idx = projects.findIndex((p) => p.id === selectedProject.id);
+                const nextIdx = (idx + 1) % projects.length;
+                setSelectedProject(projects[nextIdx]);
+              }
+            : undefined
+        }
+      />
 
       {/* Section Bottom Meta */}
       <div className="page-container pt-8 flex items-center justify-between text-meta text-muted">

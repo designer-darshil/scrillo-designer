@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { animate, stagger } from 'animejs';
 import { ArrowUp, Asterisk } from 'lucide-react';
 import { MagneticButton } from '../MagneticButton/MagneticButton';
 import { gsap } from '../../animations/gsapConfig';
@@ -20,6 +21,19 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBrandHover = () => {
+    if (!brandRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const chars = brandRef.current.querySelectorAll('.footer-brand-char');
+    if (chars.length === 0) return;
+    animate(chars, {
+      translateY: [0, -10, 0],
+      duration: 520,
+      delay: stagger(22),
+      ease: 'outCubic',
+    });
   };
 
   const socialList = (content.socialLinks || [])
@@ -198,15 +212,23 @@ export const Footer: React.FC<FooterProps> = ({ content: propContent }) => {
 
         {/* Bottom Tier: Massive Editorial Brand Name & Rights */}
         <div className="pt-16 sm:pt-24 space-y-8">
-          {/* Large Brand Name near Bottom with Line Reveal */}
+          {/* Large Brand Name near Bottom with Line Reveal & Anime.js Hover Wave */}
           <div className="w-full overflow-hidden">
             <h2
               ref={brandRef}
-              className="font-sans text-[clamp(2.75rem,10.5vw,11.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.85] text-left select-none"
+              onMouseEnter={handleBrandHover}
+              className="font-sans text-[clamp(2.75rem,10.5vw,11.5rem)] font-extrabold uppercase tracking-tighter text-foreground/90 leading-[0.85] text-left select-none cursor-default"
             >
               <span className="block overflow-hidden py-1">
                 <span className="footer-brand-inner inline-block will-change-transform">
-                  {brandText}
+                  {brandText.split('').map((char, idx) => (
+                    <span
+                      key={`${char}-${idx}`}
+                      className="footer-brand-char inline-block will-change-transform"
+                    >
+                      {char === ' ' ? '\u00A0' : char}
+                    </span>
+                  ))}
                 </span>
               </span>
             </h2>

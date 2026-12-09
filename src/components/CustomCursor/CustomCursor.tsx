@@ -78,9 +78,24 @@ export const CustomCursor: React.FC = () => {
     };
 
     // Event delegation for hover targets without React re-renders
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+    const updateCursorTarget = (target: HTMLElement | null) => {
+      if (!target) {
+        if (currentMode !== 'default') {
+          currentMode = 'default';
+          textEl.textContent = '';
+          gsap.to(textEl, { opacity: 0, duration: 0.15 });
+          gsap.to(dot, { scale: 1, opacity: 1, duration: 0.25 });
+          gsap.to(follower, {
+            width: 10,
+            height: 10,
+            scale: 1,
+            backgroundColor: 'var(--cursor-bg)',
+            duration: 0.3,
+            ease: 'power3.out',
+          });
+        }
+        return;
+      }
 
       const projectTarget = target.closest<HTMLElement>('[data-cursor="project"]');
       const ctaTarget = target.closest<HTMLElement>('[data-cursor="cta"]');
@@ -157,7 +172,23 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
+    const handleMouseOver = (e: MouseEvent) => {
+      updateCursorTarget(e.target as HTMLElement | null);
+    };
+
+    let scrollCheckPending = false;
+    const handleScroll = () => {
+      if (!isVisible || scrollCheckPending) return;
+      scrollCheckPending = true;
+      requestAnimationFrame(() => {
+        scrollCheckPending = false;
+        const el = document.elementFromPoint(mouseX, mouseY) as HTMLElement | null;
+        updateCursorTarget(el);
+      });
+    };
+
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
     document.addEventListener('mouseover', handleMouseOver, { passive: true });
@@ -165,6 +196,7 @@ export const CustomCursor: React.FC = () => {
     return () => {
       gsap.ticker.remove(onTick);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
       document.removeEventListener('mouseover', handleMouseOver);

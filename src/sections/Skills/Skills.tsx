@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SkillCategory, SkillItem } from '../../types';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
+import { SkillsConstellation, ConstellationNode } from '../../components/SkillsConstellation/SkillsConstellation';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
@@ -23,6 +24,26 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
   const previewImgRef = useRef<HTMLImageElement>(null);
 
   const [, setHoveredSkill] = useState<SkillItem | null>(null);
+  const [viewMode, setViewMode] = useState<'matrix' | '3d'>('matrix');
+  const isHoveringSkillRef = useRef(false);
+  const lastPointerRef = useRef({ x: -300, y: -300 });
+
+  const constellationNodes = useMemo<ConstellationNode[]>(() => {
+    const nodes: ConstellationNode[] = [];
+    categories.forEach((cat) => {
+      const rawItems = cat.items || cat.skills || [];
+      rawItems
+        .filter((s: any) => s.visible !== false)
+        .forEach((s: any, i: number) => {
+          const name = typeof s === 'string' ? s : s.name || s.title || '';
+          const index = typeof s === 'string' ? String(i + 1).padStart(2, '0') : s.index || String(i + 1).padStart(2, '0');
+          if (name) {
+            nodes.push({ name, category: cat.title, index });
+          }
+        });
+    });
+    return nodes;
+  }, [categories]);
 
   // GSAP ScrollTrigger reveals and staggered entrance
   useEffect(() => {
@@ -131,6 +152,35 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
     const onMouseMove = (e: MouseEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+
+      if (isHoveringSkillRef.current && categoriesRef.current) {
+        const rect = categoriesRef.current.getBoundingClientRect();
+        if (
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom ||
+          e.clientX < rect.left ||
+          e.clientX > rect.right
+        ) {
+          handleSkillHoverEnd();
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!isHoveringSkillRef.current || !categoriesRef.current) return;
+      const rect = categoriesRef.current.getBoundingClientRect();
+      const { x, y } = lastPointerRef.current;
+      if (
+        rect.bottom <= 0 ||
+        rect.top >= window.innerHeight ||
+        y < rect.top ||
+        y > rect.bottom ||
+        x < rect.left ||
+        x > rect.right
+      ) {
+        handleSkillHoverEnd();
+      }
     };
 
     const onTick = () => {
@@ -141,15 +191,20 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseleave', handleSkillHoverEnd);
     gsap.ticker.add(onTick);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseleave', handleSkillHoverEnd);
       gsap.ticker.remove(onTick);
     };
   }, []);
 
   const handleSkillHoverStart = (skill: SkillItem) => {
+    isHoveringSkillRef.current = true;
     setHoveredSkill(skill);
     const previewEl = previewRef.current;
     const imgEl = previewImgRef.current;
@@ -160,20 +215,28 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
       gsap.fromTo(
         previewEl,
         { scale: 0.85, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.3, ease: 'power3.out' }
+        { scale: 1, opacity: 1, duration: 0.3, ease: 'power3.out', overwrite: 'auto' }
       );
     }
   };
 
   const handleSkillHoverEnd = () => {
+    if (!isHoveringSkillRef.current) return;
+    isHoveringSkillRef.current = false;
     const previewEl = previewRef.current;
     if (previewEl) {
+      gsap.killTweensOf(previewEl);
       gsap.to(previewEl, {
         scale: 0.85,
         opacity: 0,
         duration: 0.2,
         ease: 'power2.inOut',
-        onComplete: () => setHoveredSkill(null),
+        overwrite: 'auto',
+        onComplete: () => {
+          if (!isHoveringSkillRef.current) {
+            setHoveredSkill(null);
+          }
+        },
       });
     } else {
       setHoveredSkill(null);
@@ -189,6 +252,7 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
     <section
       ref={containerRef}
       id="skills"
+      onMouseLeave={handleSkillHoverEnd}
       className="relative py-28 sm:py-36 bg-background text-foreground border-t border-border overflow-hidden select-none"
     >
       {/* Floating Skill Visual Preview (Desktop Only) */}
@@ -207,18 +271,55 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
         </div>
       </div>
 
-      {/* Top Section Label */}
-      <div className="page-container mb-16 sm:mb-24">
+      {/* Top Section Label + View Mode Switch */}
+      <div className="page-container mb-16 sm:mb-24 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div ref={labelRef}>
           <SectionLabel number="03" title="DISCIPLINE & CAPABILITIES" />
           <h2 className="sr-only">Discipline and Technical Capabilities</h2>
         </div>
+
+        <div className="inline-flex items-center border border-border self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => {
+              handleSkillHoverEnd();
+              setViewMode('matrix');
+            }}
+            data-cursor="link"
+            className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors ${
+              viewMode === 'matrix'
+                ? 'bg-foreground text-background font-semibold'
+                : 'text-muted hover:text-foreground'
+            }`}
+          >
+            [MATRIX VIEW]
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              handleSkillHoverEnd();
+              setViewMode('3d');
+            }}
+            data-cursor="link"
+            className={`px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest border-l border-border transition-colors ${
+              viewMode === '3d'
+                ? 'bg-foreground text-background font-semibold'
+                : 'text-muted hover:text-foreground'
+            }`}
+          >
+            [3D CONSTELLATION]
+          </button>
+        </div>
       </div>
 
-      {/* Main 3 Editorial Categories Grid */}
+      {/* Main Content: Editorial Matrix OR Three.js 3D Constellation */}
       <div className="page-container">
+        {viewMode === '3d' ? (
+          <SkillsConstellation nodes={constellationNodes} />
+        ) : (
         <div
           ref={categoriesRef}
+          onMouseLeave={handleSkillHoverEnd}
           className="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-12 xl:gap-16 items-start"
         >
           {categories.map((cat, idx) => {
@@ -288,6 +389,7 @@ export const Skills: React.FC<SkillsProps> = ({ categories: propCategories }) =>
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Bottom Section Metadata */}

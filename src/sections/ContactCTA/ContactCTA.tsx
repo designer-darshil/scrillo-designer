@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel';
 import { MagneticButton } from '../../components/MagneticButton/MagneticButton';
+import { ContactModal } from '../../components/ContactModal/ContactModal';
 import { ArrowRight } from 'lucide-react';
 import { gsap } from '../../animations/gsapConfig';
 import { useWebsiteData } from '../../hooks/useWebsiteData';
@@ -23,6 +24,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
   const ctaBtnRef = useRef<HTMLDivElement>(null);
   const bgGridRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   const email = content.email || 'darshilbhuva4322@gmail.com';
 
@@ -184,8 +186,15 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
           {/* Primary CTA Button with Magnetic Pull & Inverted Color Hover */}
           <div ref={ctaBtnRef} className="pt-4 sm:pt-6 w-full sm:w-auto">
             <MagneticButton strength={0.35} className="w-full sm:w-auto">
-              <a
-                href={ctaLink}
+              <button
+                type="button"
+                onClick={() => {
+                  if (ctaLink && !ctaLink.startsWith('mailto:') && !ctaLink.startsWith('#')) {
+                    window.open(ctaLink, '_blank', 'noopener,noreferrer');
+                  } else {
+                    setIsContactOpen(true);
+                  }
+                }}
                 data-cursor="cta"
                 data-cursor-text="OPEN →"
                 className="group w-full sm:w-auto min-h-[52px] inline-flex items-center justify-between sm:justify-center gap-4 sm:gap-6 px-8 sm:px-12 py-5 sm:py-7 bg-foreground text-background border border-foreground font-mono text-xs sm:text-base font-bold uppercase tracking-widest hover:bg-transparent hover:text-foreground transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[var(--color-focus-default)] focus-visible:outline-offset-2"
@@ -194,7 +203,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
                 <div className="w-6 h-6 flex items-center justify-center text-background group-hover:text-foreground group-hover:translate-x-2 transition-all duration-300 shrink-0">
                   <ArrowRight className="w-5 h-5" />
                 </div>
-              </a>
+              </button>
             </MagneticButton>
           </div>
         </div>
@@ -221,6 +230,12 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ content: propContent }) 
           <span>{coordinates}</span>
         </div>
       </div>
+      {/* Direct Inquiry Modal */}
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        recipientEmail={email}
+      />
     </section>
   );
 };
